@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>동고비 — GitHub 클라우드 메모장 & Jev 자동 분류함</title>
+  <title>동고비 — GitHub 할 일(To-Do) · 메모장 & Jev 링크 분류함</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -21,6 +21,8 @@
       --cardnews-bg: rgba(56, 189, 248, 0.14);
       --shorts: #f43f5e;
       --shorts-bg: rgba(244, 63, 94, 0.14);
+      --todo: #22c55e;
+      --todo-bg: rgba(34, 197, 94, 0.14);
       --etc: #a855f7;
       --etc-bg: rgba(168, 85, 247, 0.14);
     }
@@ -32,9 +34,9 @@
       padding-bottom: 80px;
     }
     .container {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 20px 16px;
+      padding: 18px 14px;
     }
 
     /* Top Bar */
@@ -44,8 +46,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
     .brand {
@@ -54,13 +56,13 @@
       gap: 12px;
     }
     .brand img {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
     }
     .brand-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -68,7 +70,7 @@
       flex-wrap: wrap;
     }
     .pill {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
@@ -77,28 +79,28 @@
       border: 1px solid rgba(34, 197, 94, 0.35);
     }
     .brand-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--sub);
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .top-btns {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 9px 14px;
-      border-radius: 11px;
-      font-size: 12.5px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .btn:hover { border-color: var(--accent); background: var(--surface-hover); }
     .btn-install {
@@ -108,13 +110,13 @@
       color: #fff;
     }
 
-    /* Notepad + Link Input Box */
+    /* Notepad + Todo + Link Input Box */
     .notepad-box {
-      background: linear-gradient(180deg, rgba(22, 31, 53, 0.92), rgba(17, 23, 38, 0.96));
+      background: linear-gradient(180deg, rgba(22, 31, 53, 0.94), rgba(17, 23, 38, 0.98));
       border: 1px solid #304163;
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 20px;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
     }
     .notepad-head {
@@ -126,27 +128,27 @@
       gap: 6px;
     }
     .notepad-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: #e2e8f0;
     }
     .notepad-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--sub);
     }
     .memo-textarea {
       width: 100%;
       background: #090d16;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 15px;
+      border-radius: 13px;
+      padding: 13px 14px;
       color: var(--text);
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.5;
       outline: none;
       resize: vertical;
-      min-height: 92px;
-      margin-bottom: 12px;
+      min-height: 82px;
+      margin-bottom: 11px;
     }
     .memo-textarea:focus {
       border-color: var(--accent);
@@ -162,16 +164,16 @@
     .manual-cat-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
     .cat-opt {
       background: #0b101b;
       border: 1px solid var(--border);
       color: var(--sub);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 9px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -184,30 +186,30 @@
       background: linear-gradient(135deg, #4f46e5, #7c3aed);
       color: #fff;
       border: none;
-      border-radius: 12px;
-      padding: 12px 24px;
-      font-size: 14px;
+      border-radius: 11px;
+      padding: 11px 22px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
     }
     .btn-submit:disabled { opacity: 0.6; cursor: wait; }
 
-    /* Category Tabs */
+    /* 5 Category Tabs */
     .tabs-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    @media (max-width: 640px) {
-      .tabs-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 760px) {
+      .tabs-grid { grid-template-columns: repeat(3, 1fr); }
     }
     .tab-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 12px 13px;
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -220,26 +222,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
-    .tab-label { font-size: 13.5px; font-weight: 800; }
-    .tab-num { font-size: 23px; font-weight: 900; }
-    .tab-caption { font-size: 11.5px; color: var(--sub); }
+    .tab-label { font-size: 12.5px; font-weight: 800; }
+    .tab-num { font-size: 20px; font-weight: 900; }
+    .tab-caption { font-size: 11px; color: var(--sub); }
 
     /* Search Bar */
     .search-bar {
       display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
     }
     .search-input {
       flex: 1;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px 15px;
-      border-radius: 12px;
-      font-size: 13.5px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 13px;
       outline: none;
     }
     .search-input:focus { border-color: var(--accent); }
@@ -247,8 +250,8 @@
     /* Notes & Links Grid */
     .notes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 13px;
     }
     @media (max-width: 480px) {
       .notes-grid { grid-template-columns: 1fr; }
@@ -256,15 +259,21 @@
     .note-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 17px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       position: relative;
+      transition: opacity 0.2s;
+    }
+    .note-card.is-done {
+      opacity: 0.58;
+      background: #0d121e;
     }
     .note-card.cat-card_news { border-top: 3px solid var(--cardnews); }
     .note-card.cat-shorts { border-top: 3px solid var(--shorts); }
+    .note-card.cat-todo { border-top: 3px solid var(--todo); }
     .note-card.cat-etc { border-top: 3px solid var(--etc); }
 
     .note-header {
@@ -275,22 +284,33 @@
       flex-wrap: wrap;
     }
     .badge {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 8px;
     }
     .badge.card_news { background: var(--cardnews-bg); color: var(--cardnews); border: 1px solid rgba(56,189,248,0.35); }
     .badge.shorts { background: var(--shorts-bg); color: #fb7185; border: 1px solid rgba(244,63,94,0.35); }
+    .badge.todo { background: var(--todo-bg); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
     .badge.etc { background: var(--etc-bg); color: #c084fc; border: 1px solid rgba(168,85,247,0.35); }
 
-    .sub-pill {
-      font-size: 11px;
-      font-weight: 700;
-      background: #1a2438;
+    .done-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #172238;
+      border: 1px solid #2e4066;
       color: #cbd5e1;
-      padding: 4px 8px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .done-btn.checked {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: #22c55e;
+      color: #4ade80;
     }
 
     .thumb-row {
@@ -299,16 +319,16 @@
       align-items: center;
       background: #0a0f1a;
       border: 1px solid #1e293b;
-      padding: 9px 11px;
-      border-radius: 12px;
+      padding: 8px 10px;
+      border-radius: 11px;
       text-decoration: none;
       color: var(--text);
     }
     .thumb-row:hover { border-color: var(--cardnews); }
     .thumb-img {
-      width: 68px;
-      height: 50px;
-      border-radius: 8px;
+      width: 64px;
+      height: 48px;
+      border-radius: 7px;
       object-fit: cover;
       flex-shrink: 0;
       background: #161f33;
@@ -324,7 +344,7 @@
       margin-bottom: 2px;
     }
     .link-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #e2e8f0;
       white-space: nowrap;
@@ -332,7 +352,7 @@
       text-overflow: ellipsis;
     }
     .link-url {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--sub);
       white-space: nowrap;
       overflow: hidden;
@@ -343,14 +363,18 @@
       background: #0a0f19;
       border: 1px solid #1e293b;
       border-radius: 11px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       color: #f8fafc;
       font-size: 13.5px;
-      line-height: 1.55;
+      line-height: 1.52;
       width: 100%;
-      min-height: 68px;
+      min-height: 66px;
       resize: vertical;
       outline: none;
+    }
+    .note-editable.strike {
+      text-decoration: line-through;
+      color: #64748b;
     }
     .note-editable:focus { border-color: var(--accent); }
 
@@ -364,7 +388,7 @@
     .prob-row {
       display: flex;
       justify-content: space-between;
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--sub);
     }
 
@@ -375,20 +399,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
     .sw-group {
       display: flex;
       gap: 4px;
+      flex-wrap: wrap;
     }
     .sw-btn {
       background: #0b101b;
       border: 1px solid var(--border);
       color: var(--sub);
-      padding: 5px 8px;
+      padding: 5px 7px;
       border-radius: 7px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -439,77 +464,84 @@
         <img src="./icon-192.png" alt="동고비" />
         <div>
           <div class="brand-title">
-            <span>동고비 메모장</span>
+            <span>동고비</span>
             <span class="pill" id="cloudStatusPill">🐙 GitHub 클라우드 0MB</span>
           </div>
-          <div class="brand-sub">휴대폰 용량 차지 없이 GitHub에 바로 저장되는 <b>나만의 메모장 & 인스타·유튜브 Jev 자동분류함</b></div>
+          <div class="brand-sub">할 일(To-Do) · 메모장 · 인스타/유튜브 링크를 <b>Jev가 자동 분류</b>해 GitHub에 저장합니다</div>
         </div>
       </div>
       <div class="top-btns">
-        <button id="pwaInstallBtn" class="btn btn-install" onclick="installPWA()">📲 홈 화면에 앱 설치 (0MB)</button>
-        <button class="btn" onclick="pullCloudDB(true)">🔄 GitHub 새로고침</button>
+        <button id="pwaInstallBtn" class="btn btn-install" onclick="installPWA()">📲 홈 화면에 설치</button>
+        <button class="btn" onclick="pullCloudDB(true)">🔄 새로고침</button>
         <button class="btn" onclick="openConfigModal()">⚙️ 연동 설정</button>
       </div>
     </header>
 
-    <!-- Notepad + Link Quick Capture -->
+    <!-- Notepad + Todo + Link Quick Capture -->
     <section class="notepad-box">
       <div class="notepad-head">
-        <span class="notepad-title">📝 새 메모 작성 또는 인스타·유튜브 링크 던지기</span>
-        <span class="notepad-sub">메모만 적어도 되고, 인스타/유튜브에서 '공유하기 → 동고비'로 보내도 Jev가 자동 분류합니다</span>
+        <span class="notepad-title">✍️ 할 일(To-Do) · 아이디어 메모 · 인스타/유튜브 링크 입력</span>
+        <span class="notepad-sub">아무거나 적으면 Jev가 [✅ 할 일 / 📰 카드뉴스 / 🎬 쇼츠 / 📝 메모]로 알아서 분류합니다!</span>
       </div>
       <textarea
         id="noteInput"
         class="memo-textarea"
-        placeholder="여기에 자유롭게 메모를 적거나 인스타·유튜브 링크를 붙여넣으세요... (예: '자영업자 객단가 2배 올리는 심리학 5가지', 또는 유튜브/인스타 링크)"
+        placeholder="예: '오늘 오후 4시 세무사 전화하기(할 일)', '자영업자 마케팅 실수 5가지(카드뉴스)', 또는 인스타·유튜브 공유 링크..."
       ></textarea>
       <div class="notepad-actions">
         <div class="manual-cat-group">
-          <span style="font-size:12px; color:var(--sub); font-weight:700;">분류 방식:</span>
-          <button class="cat-opt active" id="opt_auto" onclick="setManualOpt('auto')">⚡ Jev 자동 분류</button>
-          <button class="cat-opt" id="opt_card_news" onclick="setManualOpt('card_news')">📰 카드뉴스 고정</button>
-          <button class="cat-opt" id="opt_shorts" onclick="setManualOpt('shorts')">🎬 쇼츠 고정</button>
-          <button class="cat-opt" id="opt_etc" onclick="setManualOpt('etc')">📝 메모/기타 고정</button>
+          <button class="cat-opt active" id="opt_auto" onclick="setManualOpt('auto')">⚡ Jev 자동분류</button>
+          <button class="cat-opt" id="opt_todo" onclick="setManualOpt('todo')">✅ 할 일</button>
+          <button class="cat-opt" id="opt_card_news" onclick="setManualOpt('card_news')">📰 카드뉴스</button>
+          <button class="cat-opt" id="opt_shorts" onclick="setManualOpt('shorts')">🎬 쇼츠</button>
+          <button class="cat-opt" id="opt_etc" onclick="setManualOpt('etc')">📝 메모</button>
         </div>
-        <button id="saveBtn" class="btn-submit" onclick="saveNoteOrLink()">⚡ GitHub에 즉시 저장</button>
+        <button id="saveBtn" class="btn-submit" onclick="saveNoteOrLink()">⚡ GitHub에 저장</button>
       </div>
     </section>
 
-    <!-- Category Summary Tabs -->
+    <!-- 5 Category Summary Tabs -->
     <section class="tabs-grid">
       <div class="tab-card active" id="tab_all" onclick="setFilter('all')">
         <div class="tab-top">
-          <span class="tab-label">🗂️ 전체 메모·링크</span>
+          <span class="tab-label">🗂️ 전체</span>
           <span class="tab-num" id="cnt_all">0</span>
         </div>
-        <div class="tab-caption">GitHub에 보관된 전체 항목</div>
+        <div class="tab-caption">모든 항목</div>
+      </div>
+      <div class="tab-card" id="tab_todo" onclick="setFilter('todo')">
+        <div class="tab-top">
+          <span class="tab-label" style="color:var(--todo)">✅ 할 일 (To-Do)</span>
+          <span class="tab-num" id="cnt_todo" style="color:var(--todo)">0</span>
+        </div>
+        <div class="tab-caption">체크리스트 · 일정</div>
       </div>
       <div class="tab-card" id="tab_card_news" onclick="setFilter('card_news')">
         <div class="tab-top">
           <span class="tab-label" style="color:var(--cardnews)">📰 카드뉴스용</span>
           <span class="tab-num" id="cnt_card_news" style="color:var(--cardnews)">0</span>
         </div>
-        <div class="tab-caption">비즈니스 분석 · 실화 썰 · 정보</div>
+        <div class="tab-caption">슬라이드 · 인사이트</div>
       </div>
       <div class="tab-card" id="tab_shorts" onclick="setFilter('shorts')">
         <div class="tab-top">
-          <span class="tab-label" style="color:#fb7185">🎬 쇼츠 / 릴스용</span>
-          <span class="tab-num" id="cnt_shorts" style="color:#fb7185)">0</span>
+          <span class="tab-label" style="color:#fb7185">🎬 쇼츠 / 릴스</span>
+          <span class="tab-num" id="cnt_shorts" style="color:#fb7185">0</span>
         </div>
-        <div class="tab-caption">영화·드라마 클립 · 숏폼 소재</div>
+        <div class="tab-caption">영상 클립 · 숏폼</div>
       </div>
       <div class="tab-card" id="tab_etc" onclick="setFilter('etc')">
         <div class="tab-top">
-          <span class="tab-label" style="color:#c084fc">📝 일반 메모 / 기타</span>
+          <span class="tab-label" style="color:#c084fc">📝 일반 메모</span>
           <span class="tab-num" id="cnt_etc" style="color:#c084fc">0</span>
         </div>
-        <div class="tab-caption">일상 메모 · 아이디어 · 북마크</div>
+        <div class="tab-caption">아이디어 · 기타</div>
       </div>
     </section>
 
     <!-- Search -->
     <div class="search-bar">
-      <input id="searchInput" type="text" class="search-input" placeholder="🔍 메모 내용, 링크 제목, 키워드 실시간 검색..." oninput="renderNotes()" />
+      <input id="searchInput" type="text" class="search-input" placeholder="🔍 할 일, 메모 내용, 링크 제목 실시간 검색..." oninput="renderNotes()" />
     </div>
 
     <!-- Notes Grid -->
@@ -520,9 +552,6 @@
   <div id="configModal" class="modal-bg" onclick="if(event.target===this) closeConfigModal()">
     <div class="modal-card">
       <h3>⚙️ GitHub 클라우드 DB & Jev API 연결</h3>
-      <p style="font-size:12px; color:var(--sub); margin-bottom:14px; line-height:1.5;">
-        원클릭 자동 연결 링크로 접속하면 아래 값이 자동 세팅됩니다. 모든 메모와 링크 데이터는 휴대폰 용량을 쓰지 않고 <b>GitHub Gist DB</b>에 직접 저장됩니다.
-      </p>
       <label class="field-label">GitHub Gist ID</label>
       <input id="cfgGistId" type="text" class="field-input" placeholder="bd2c27044f22d3fb1e1d9102f1e1c7f6" />
 
@@ -540,11 +569,17 @@
   </div>
 
   <script>
-    // In-memory state fetched directly from GitHub Gist DB (0MB phone storage used for items!)
     let cloudItems = [];
     let currentFilter = 'all';
     let manualOpt = 'auto';
     let deferredPrompt = null;
+
+    const CAT_LABELS = {
+      todo: '할 일',
+      card_news: '카드뉴스',
+      shorts: '쇼츠/릴스',
+      etc: '메모/기타'
+    };
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -573,7 +608,6 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      // 1. Check if opened with #setup=... one-click connection hash
       if (window.location.hash && window.location.hash.startsWith('#setup=')) {
         try {
           const raw = decodeURIComponent(window.location.hash.slice(7));
@@ -592,7 +626,6 @@
         await pullCloudDB(false);
       }
 
-      // 2. Check if shared from Instagram / YouTube via Web Share Target (?url=...&text=...&title=...)
       const params = new URLSearchParams(window.location.search);
       const qUrl = params.get('url') || '';
       const qText = params.get('text') || '';
@@ -609,14 +642,14 @@
 
     function setManualOpt(opt) {
       manualOpt = opt;
-      ['auto', 'card_news', 'shorts', 'etc'].forEach(k => {
+      ['auto', 'todo', 'card_news', 'shorts', 'etc'].forEach(k => {
         document.getElementById('opt_' + k).classList.toggle('active', k === opt);
       });
     }
 
     function setFilter(cat) {
       currentFilter = cat;
-      ['all', 'card_news', 'shorts', 'etc'].forEach(k => {
+      ['all', 'todo', 'card_news', 'shorts', 'etc'].forEach(k => {
         document.getElementById('tab_' + k).classList.toggle('active', k === cat);
       });
       renderNotes();
@@ -627,7 +660,7 @@
       if (!gistId || !ghToken) return;
 
       const pill = document.getElementById('cloudStatusPill');
-      pill.textContent = '⏳ GitHub 불러오는 중...';
+      pill.textContent = '⏳ GitHub 동기화 중...';
 
       try {
         const res = await fetch(`https://api.github.com/gists/${gistId}`, {
@@ -644,7 +677,7 @@
           const parsed = JSON.parse(fileObj.content);
           cloudItems = Array.isArray(parsed.items) ? parsed.items : [];
         }
-        pill.textContent = `🐙 GitHub 실시간 연동 (${cloudItems.length}개)`;
+        pill.textContent = `🐙 GitHub 연동됨 (${cloudItems.length}개)`;
         renderNotes();
         if (showAlert) alert(`GitHub 클라우드에서 ${cloudItems.length}개 항목을 불러왔습니다!`);
       } catch (e) {
@@ -689,7 +722,7 @@
     }
 
     function detectPlatform(url) {
-      if (!url) return '📝 텍스트 메모';
+      if (!url) return '📝 메모 / 할 일';
       const u = url.toLowerCase();
       if (u.includes('youtube.com/shorts/')) return 'YouTube Shorts';
       if (u.includes('youtube.com/') || u.includes('youtu.be/')) return 'YouTube';
@@ -734,7 +767,7 @@
             body: JSON.stringify({
               model: 'jev-latest',
               state: {
-                url: url || '(링크 없는 순수 메모)',
+                url: url || '(링크 없는 텍스트 입력)',
                 platform: platformLabel,
                 title: title,
                 author: author,
@@ -743,23 +776,12 @@
               questions: {
                 category: {
                   type: 'choice',
-                  instructions: '사용자가 메모장에 적었거나 인스타·유튜브에서 보낸 항목입니다. 어디에 쓰려는 것인지 분류하세요.',
+                  instructions: '사용자가 입력한 텍스트나 공유한 링크입니다. 다음 4가지 중 어디에 해당하는지 정확히 분류하세요.',
                   criteria: {
-                    card_news: '카드뉴스(인스타 슬라이드/캐러셀)로 제작할 소재나 기획 메모 (마케팅·비즈니스 분석, 실화 시트콤·썰, 정보·꿀팁 요약)',
-                    shorts: '유튜브 쇼츠나 인스타 릴스 등 숏폼 영상으로 제작할 소재나 대본/레퍼런스 (영화·드라마 명장면, 숏폼 영상 클립, 바이럴 훅)',
-                    etc: '카드뉴스나 쇼츠 제작 목적이 아닌 일반 개인 메모, 할 일, 맛집, 쇼핑, 기타 참고용 기록'
-                  }
-                },
-                sub_type: {
-                  type: 'choice',
-                  instructions: '이 항목의 세부 성격은 무엇입니까?',
-                  criteria: {
-                    biz_insight: '비즈니스·마케팅 분석',
-                    story_sitcom: '실화 사연·시트콤 썰',
-                    movie_clip: '영화·드라마 클립',
-                    tip_tutorial: '정보·꿀팁 요약',
-                    viral_hook: '바이럴 훅·연출 레퍼런스',
-                    general_ref: '일반 메모·개인 보관'
+                    todo: '할 일(To-Do), 일정, 약속, 처리해야 할 업무, 전화/결제/구매/업로드 등 행동이나 마감기한이 있는 체크리스트 항목 (예: ~하기, 내일 ~할 것, 오늘 해야 할 일)',
+                    card_news: '인스타그램 카드뉴스(슬라이드/캐러셀)로 제작할 소재나 기획안 (마케팅·비즈니스 분석, 실화 사연·시트콤 썰, 정보·꿀팁 요약)',
+                    shorts: '유튜브 쇼츠나 인스타 릴스 등 숏폼 영상으로 제작할 소재나 영상 레퍼런스 (영화·드라마 명장면, 숏폼 클립, 바이럴 훅)',
+                    etc: '위 3가지가 아닌 일반 메모, 단순 참고용 북마크, 맛집/쇼핑 저장 등 기타 항목'
                   }
                 }
               }
@@ -769,24 +791,12 @@
           if (res.ok) {
             const data = await res.json();
             const ans = data.answers.category;
-            const subAns = data.answers.sub_type;
             const cat = ans.choice;
-            const probs = ans.probabilities || { card_news: 0.34, shorts: 0.33, etc: 0.33 };
-            const labels = { card_news: '카드뉴스', shorts: '쇼츠/릴스', etc: '메모/기타' };
-            const subLabels = {
-              biz_insight: '비즈니스·마케팅 분석',
-              story_sitcom: '실화 사연·시트콤 썰',
-              movie_clip: '영화·드라마 클립',
-              tip_tutorial: '정보·꿀팁 요약',
-              viral_hook: '바이럴 훅·연출',
-              general_ref: '일반 메모·보관'
-            };
-            const subKey = subAns ? subAns.choice : 'general_ref';
+            const probs = ans.probabilities || { todo: 0.25, card_news: 0.25, shorts: 0.25, etc: 0.25 };
             return {
               category: cat,
-              category_label: labels[cat] || '메모/기타',
-              sub_type: subKey,
-              sub_type_label: subLabels[subKey] || '일반 메모',
+              category_label: CAT_LABELS[cat] || '메모/기타',
+              prob_todo: probs.todo || 0,
               prob_card_news: probs.card_news || 0,
               prob_shorts: probs.shorts || 0,
               prob_etc: probs.etc || 0,
@@ -799,18 +809,16 @@
         } catch (e) {}
       }
 
-      // Heuristic fallback
       const isShorts = platformLabel.includes('Shorts') || platformLabel.includes('Reel');
-      const cat = isShorts ? 'shorts' : (url ? 'card_news' : 'etc');
-      const labels = { card_news: '카드뉴스', shorts: '쇼츠/릴스', etc: '메모/기타' };
+      const isTodo = !url && /(하기|할것|할 것|할일|할 일|내일|오늘|예약|전화|보내기|제출|마감|체크)/.test(memoText);
+      const cat = isTodo ? 'todo' : (isShorts ? 'shorts' : (url ? 'card_news' : 'etc'));
       return {
         category: cat,
-        category_label: labels[cat],
-        sub_type: 'general_ref',
-        sub_type_label: '일반 메모·보관',
-        prob_card_news: cat === 'card_news' ? 0.8 : 0.1,
-        prob_shorts: cat === 'shorts' ? 0.8 : 0.1,
-        prob_etc: cat === 'etc' ? 0.8 : 0.1,
+        category_label: CAT_LABELS[cat],
+        prob_todo: cat === 'todo' ? 0.85 : 0.05,
+        prob_card_news: cat === 'card_news' ? 0.85 : 0.05,
+        prob_shorts: cat === 'shorts' ? 0.85 : 0.05,
+        prob_etc: cat === 'etc' ? 0.85 : 0.05,
         title,
         author,
         thumbnail_url: thumb,
@@ -824,7 +832,7 @@
 
       const btn = document.getElementById('saveBtn');
       btn.disabled = true;
-      btn.textContent = '⏳ Jev 분류 & GitHub 저장 중...';
+      btn.textContent = '⏳ Jev 분류 & 저장 중...';
 
       await pullCloudDB(false);
 
@@ -835,7 +843,6 @@
 
       const jev = await classifyWithJev(url, memoText, platformLabel);
       const finalCat = manualOpt !== 'auto' ? manualOpt : jev.category;
-      const labels = { card_news: '카드뉴스', shorts: '쇼츠/릴스', etc: '메모/기타' };
 
       const newItem = {
         id: Date.now(),
@@ -846,13 +853,13 @@
         thumbnail_url: jev.thumbnail_url,
         user_memo: memoText,
         category: finalCat,
-        category_label: labels[finalCat] || jev.category_label,
-        sub_type: jev.sub_type,
-        sub_type_label: jev.sub_type_label,
-        prob_card_news: jev.prob_card_news,
-        prob_shorts: jev.prob_shorts,
-        prob_etc: jev.prob_etc,
+        category_label: CAT_LABELS[finalCat] || jev.category_label,
+        prob_todo: jev.prob_todo || 0,
+        prob_card_news: jev.prob_card_news || 0,
+        prob_shorts: jev.prob_shorts || 0,
+        prob_etc: jev.prob_etc || 0,
         jev_latency_ms: jev.jev_latency_ms,
+        status: 'todo',
         created_at: new Date().toISOString().slice(0, 16).replace('T', ' ')
       };
 
@@ -863,7 +870,15 @@
       document.getElementById('noteInput').value = '';
       btn.disabled = false;
       btn.textContent = '✅ GitHub 저장 완료!';
-      setTimeout(() => { btn.textContent = '⚡ GitHub에 즉시 저장'; }, 1800);
+      setTimeout(() => { btn.textContent = '⚡ GitHub에 저장'; }, 1800);
+    }
+
+    async function toggleDone(id) {
+      const item = cloudItems.find(x => String(x.id) === String(id));
+      if (!item) return;
+      item.status = item.status === 'done' ? 'todo' : 'done';
+      renderNotes();
+      await pushCloudDB();
     }
 
     async function updateNoteText(id, val) {
@@ -875,28 +890,30 @@
     }
 
     async function changeItemCat(id, newCat) {
-      const labels = { card_news: '카드뉴스', shorts: '쇼츠/릴스', etc: '메모/기타' };
       const item = cloudItems.find(x => String(x.id) === String(id));
       if (!item) return;
       item.category = newCat;
-      item.category_label = labels[newCat];
+      item.category_label = CAT_LABELS[newCat];
       renderNotes();
       await pushCloudDB();
     }
 
     async function deleteNote(id) {
-      if (!confirm('이 항목을 GitHub에서 삭제할까요?')) return;
+      if (!confirm('이 항목을 삭제할까요?')) return;
       cloudItems = cloudItems.filter(x => String(x.id) !== String(id));
       renderNotes();
       await pushCloudDB();
     }
 
     function renderNotes() {
-      const counts = { all: cloudItems.length, card_news: 0, shorts: 0, etc: 0 };
+      const counts = { all: cloudItems.length, todo: 0, card_news: 0, shorts: 0, etc: 0 };
       cloudItems.forEach(it => {
-        if (counts[it.category] !== undefined) counts[it.category]++;
+        const c = it.category || 'etc';
+        if (counts[c] !== undefined) counts[c]++;
+        else counts.etc++;
       });
       document.getElementById('cnt_all').textContent = counts.all;
+      document.getElementById('cnt_todo').textContent = counts.todo;
       document.getElementById('cnt_card_news').textContent = counts.card_news;
       document.getElementById('cnt_shorts').textContent = counts.shorts;
       document.getElementById('cnt_etc').textContent = counts.etc;
@@ -905,7 +922,7 @@
       const filtered = cloudItems.filter(it => {
         if (currentFilter !== 'all' && it.category !== currentFilter) return false;
         if (q) {
-          const hay = `${it.title || ''} ${it.user_memo || ''} ${it.url || ''} ${it.sub_type_label || ''}`.toLowerCase();
+          const hay = `${it.title || ''} ${it.user_memo || ''} ${it.url || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -913,22 +930,33 @@
 
       const box = document.getElementById('notesContainer');
       if (!filtered.length) {
-        box.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--sub); background:var(--surface); border:1px dashed var(--border); border-radius:18px;">저장된 메모나 링크가 없습니다.<br/>위 메모장에 아이디어를 적거나 인스타·유튜브에서 공유하기로 보내보세요!</div>`;
+        box.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--sub); background:var(--surface); border:1px dashed var(--border); border-radius:18px;">해당 카테고리에 항목이 없습니다.<br/>위 입력창에 <b>할 일(To-Do)</b>이나 <b>메모</b>, <b>인스타·유튜브 링크</b>를 입력해 보세요!</div>`;
         return;
       }
 
-      const icons = { card_news: '📰 카드뉴스', shorts: '🎬 쇼츠/릴스', etc: '📝 메모/기타' };
+      const icons = {
+        todo: '✅ 할 일',
+        card_news: '📰 카드뉴스',
+        shorts: '🎬 쇼츠/릴스',
+        etc: '📝 메모/기타'
+      };
+
       box.innerHTML = filtered.map(it => {
+        const pTodo = Math.round((it.prob_todo || 0) * 100);
         const pCard = Math.round((it.prob_card_news || 0) * 100);
         const pShorts = Math.round((it.prob_shorts || 0) * 100);
         const pEtc = Math.round((it.prob_etc || 0) * 100);
-        const mainP = it.category === 'card_news' ? pCard : (it.category === 'shorts' ? pShorts : pEtc);
+        const mapP = { todo: pTodo, card_news: pCard, shorts: pShorts, etc: pEtc };
+        const mainP = mapP[it.category] || Math.max(pTodo, pCard, pShorts, pEtc) || 90;
+        const isDone = it.status === 'done';
 
         return `
-          <article class="note-card cat-${it.category}">
+          <article class="note-card cat-${it.category} ${isDone ? 'is-done' : ''}">
             <div class="note-header">
               <span class="badge ${it.category}">${icons[it.category] || it.category_label} · ${mainP}%</span>
-              <span class="sub-pill">${escapeHtml(it.sub_type_label || '일반 메모')}</span>
+              <button class="done-btn ${isDone ? 'checked' : ''}" onclick="toggleDone('${it.id}')">
+                ${isDone ? '☑️ 완료됨' : '⬜ 완료 체크'}
+              </button>
             </div>
 
             ${it.url ? `
@@ -943,24 +971,26 @@
             ` : ''}
 
             <textarea
-              class="note-editable"
-              placeholder="✏️ 여기에 자유롭게 메모를 작성·수정하세요 (포커스가 벗어나면 GitHub에 자동 저장됩니다)"
+              class="note-editable ${isDone ? 'strike' : ''}"
+              placeholder="✏️ 할 일이나 메모 내용을 자유롭게 수정하세요 (자동 저장)"
               onchange="updateNoteText('${it.id}', this.value)"
             >${escapeHtml(it.user_memo || (!it.url ? it.title : ''))}</textarea>
 
             <div class="prob-bar">
+              <div style="width:${pTodo}%; background:var(--todo)"></div>
               <div style="width:${pCard}%; background:var(--cardnews)"></div>
               <div style="width:${pShorts}%; background:var(--shorts)"></div>
               <div style="width:${pEtc}%; background:var(--etc)"></div>
             </div>
             <div class="prob-row">
-              <span>카드뉴스 ${pCard}% · 쇼츠 ${pShorts}% · 메모/기타 ${pEtc}%</span>
+              <span>할일 ${pTodo}% · 카드 ${pCard}% · 쇼츠 ${pShorts}% · 메모 ${pEtc}%</span>
               <span>${escapeHtml((it.created_at || '').slice(0, 16))}</span>
             </div>
 
             <div class="note-footer">
               <div class="sw-group">
-                <button class="sw-btn ${it.category==='card_news'?'active':''}" onclick="changeItemCat('${it.id}','card_news')">📰 카드뉴스</button>
+                <button class="sw-btn ${it.category==='todo'?'active':''}" onclick="changeItemCat('${it.id}','todo')">✅ 할일</button>
+                <button class="sw-btn ${it.category==='card_news'?'active':''}" onclick="changeItemCat('${it.id}','card_news')">📰 카드</button>
                 <button class="sw-btn ${it.category==='shorts'?'active':''}" onclick="changeItemCat('${it.id}','shorts')">🎬 쇼츠</button>
                 <button class="sw-btn ${it.category==='etc'?'active':''}" onclick="changeItemCat('${it.id}','etc')">📝 메모</button>
               </div>
