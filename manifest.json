@@ -1,7 +1,7 @@
 {
-  "name": "동고비 — GitHub 메모장 & Jev 링크 분류함",
-  "short_name": "동고비",
-  "description": "휴대폰 용량 차지 없이 GitHub에 바로 저장되는 나만의 메모장 & 인스타·유튜브 Jev 자동 분류함",
+  "name": "준수메모장 — 한눈에 보는 썸네일 보드 & 날짜별 할 일",
+  "short_name": "준수메모장",
+  "description": "휴대폰 용량 차지 없이 GitHub에 바로 저장되는 준수메모장 & 인스타·유튜브 Jev 자동 분류함",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
