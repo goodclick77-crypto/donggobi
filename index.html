@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>동고비 — GitHub 클라우드 메모장 & Jev 자동 분류함</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="theme-color" content="#080b12" />
+  <style>
+    :root {
+      --bg: #080b12;
+      --surface: #111726;
+      --surface-hover: #172033;
+      --border: #23304a;
+      --text: #f8fafc;
+      --sub: #94a3b8;
+      --accent: #6366f1;
+      --cardnews: #38bdf8;
+      --cardnews-bg: rgba(56, 189, 248, 0.14);
+      --shorts: #f43f5e;
+      --shorts-bg: rgba(244, 63, 94, 0.14);
+      --etc: #a855f7;
+      --etc-bg: rgba(168, 85, 247, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
+    body {
+      background: radial-gradient(circle at 15% 0%, #161e3a 0%, var(--bg) 48%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-top: 3px;
+    }
+    .top-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .btn-install {
+      display: none;
+      background: linear-gradient(135deg, #16a34a, #059669);
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    /* Notepad + Link Input Box */
+    .notepad-box {
+      background: linear-gradient(180deg, rgba(22, 31, 53, 0.92), rgba(17, 23, 38, 0.96));
+      border: 1px solid #304163;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+    .notepad-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .notepad-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+    .notepad-sub {
+      font-size: 12px;
+      color: var(--sub);
+    }
+    .memo-textarea {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.5;
+      outline: none;
+      resize: vertical;
+      min-height: 92px;
+      margin-bottom: 12px;
+    }
+    .memo-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+    .notepad-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .manual-cat-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cat-opt {
+      background: #0b101b;
+      border: 1px solid var(--border);
+      color: var(--sub);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-opt.active {
+      background: #233150;
+      color: #fff;
+      border-color: #818cf8;
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+    .btn-submit:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Category Tabs */
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .tabs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-card.active {
+      border-width: 2px;
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.12);
+    }
+    .tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .tab-label { font-size: 13.5px; font-weight: 800; }
+    .tab-num { font-size: 23px; font-weight: 900; }
+    .tab-caption { font-size: 11.5px; color: var(--sub); }
+
+    /* Search Bar */
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .search-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 15px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Notes & Links Grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 480px) {
+      .notes-grid { grid-template-columns: 1fr; }
+    }
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .note-card.cat-card_news { border-top: 3px solid var(--cardnews); }
+    .note-card.cat-shorts { border-top: 3px solid var(--shorts); }
+    .note-card.cat-etc { border-top: 3px solid var(--etc); }
+
+    .note-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .badge.card_news { background: var(--cardnews-bg); color: var(--cardnews); border: 1px solid rgba(56,189,248,0.35); }
+    .badge.shorts { background: var(--shorts-bg); color: #fb7185; border: 1px solid rgba(244,63,94,0.35); }
+    .badge.etc { background: var(--etc-bg); color: #c084fc; border: 1px solid rgba(168,85,247,0.35); }
+
+    .sub-pill {
+      font-size: 11px;
+      font-weight: 700;
+      background: #1a2438;
+      color: #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .thumb-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: #0a0f1a;
+      border: 1px solid #1e293b;
+      padding: 9px 11px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .thumb-row:hover { border-color: var(--cardnews); }
+    .thumb-img {
+      width: 68px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #161f33;
+    }
+    .link-info {
+      overflow: hidden;
+      flex: 1;
+    }
+    .link-plat {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--cardnews);
+      margin-bottom: 2px;
+    }
+    .link-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .link-url {
+      font-size: 11px;
+      color: var(--sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .note-editable {
+      background: #0a0f19;
+      border: 1px solid #1e293b;
+      border-radius: 11px;
+      padding: 11px 12px;
+      color: #f8fafc;
+      font-size: 13.5px;
+      line-height: 1.55;
+      width: 100%;
+      min-height: 68px;
+      resize: vertical;
+      outline: none;
+    }
+    .note-editable:focus { border-color: var(--accent); }
+
+    .prob-bar {
+      display: flex;
+      height: 5px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: #070a10;
+    }
+    .prob-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--sub);
+    }
+
+    .note-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(35, 48, 74, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sw-group {
+      display: flex;
+      gap: 4px;
+    }
+    .sw-btn {
+      background: #0b101b;
+      border: 1px solid var(--border);
+      color: var(--sub);
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sw-btn.active {
+      background: #233150;
+      color: #fff;
+      border-color: #94a3b8;
+    }
+
+    /* Settings Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+    }
+    .modal-card h3 { font-size: 17px; margin-bottom: 12px; }
+    .field-label { font-size: 12px; color: var(--sub); margin-bottom: 5px; display: block; font-weight: 700; }
+    .field-input {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon-192.png" alt="동고비" />
+        <div>
+          <div class="brand-title">
+            <span>동고비 메모장</span>
+            <span class="pill" id="cloudStatusPill">🐙 GitHub 클라우드 0MB</span>
+          </div>
+          <div class="brand-sub">휴대폰 용량 차지 없이 GitHub에 바로 저장되는 <b>나만의 메모장 & 인스타·유튜브 Jev 자동분류함</b></div>
+        </div>
+      </div>
+      <div class="top-btns">
+        <button id="pwaInstallBtn" class="btn btn-install" onclick="installPWA()">📲 홈 화면에 앱 설치 (0MB)</button>
+        <button class="btn" onclick="pullCloudDB(true)">🔄 GitHub 새로고침</button>
+        <button class="btn" onclick="openConfigModal()">⚙️ 연동 설정</button>
+      </div>
+    </header>
+
+    <!-- Notepad + Link Quick Capture -->
+    <section class="notepad-box">
+      <div class="notepad-head">
+        <span class="notepad-title">📝 새 메모 작성 또는 인스타·유튜브 링크 던지기</span>
+        <span class="notepad-sub">메모만 적어도 되고, 인스타/유튜브에서 '공유하기 → 동고비'로 보내도 Jev가 자동 분류합니다</span>
+      </div>
+      <textarea
+        id="noteInput"
+        class="memo-textarea"
+        placeholder="여기에 자유롭게 메모를 적거나 인스타·유튜브 링크를 붙여넣으세요... (예: '자영업자 객단가 2배 올리는 심리학 5가지', 또는 유튜브/인스타 링크)"
+      ></textarea>
+      <div class="notepad-actions">
+        <div class="manual-cat-group">
+          <span style="font-size:12px; color:var(--sub); font-weight:700;">분류 방식:</span>
+          <button class="cat-opt active" id="opt_auto" onclick="setManualOpt('auto')">⚡ Jev 자동 분류</button>
+          <button class="cat-opt" id="opt_card_news" onclick="setManualOpt('card_news')">📰 카드뉴스 고정</button>
+          <button class="cat-opt" id="opt_shorts" onclick="setManualOpt('shorts')">🎬 쇼츠 고정</button>
+          <button class="cat-opt" id="opt_etc" onclick="setManualOpt('etc')">📝 메모/기타 고정</button>
+        </div>
+        <button id="saveBtn" class="btn-submit" onclick="saveNoteOrLink()">⚡ GitHub에 즉시 저장</button>
+      </div>
+    </section>
+
+    <!-- Category Summary Tabs -->
+    <section class="tabs-grid">
+      <div class="tab-card active" id="tab_all" onclick="setFilter('all')">
+        <div class="tab-top">
+          <span class="tab-label">🗂️ 전체 메모·링크</span>
+          <span class="tab-num" id="cnt_all">0</span>
+        </div>
+        <div class="tab-caption">GitHub에 보관된 전체 항목</div>
+      </div>
+      <div class="tab-card" id="tab_card_news" onclick="setFilter('card_news')">
+        <div class="tab-top">
+          <span class="tab-label" style="color:var(--cardnews)">📰 카드뉴스용</span>
+          <span class="tab-num" id="cnt_card_news" style="color:var(--cardnews)">0</span>
+        </div>
+        <div class="tab-caption">비즈니스 분석 · 실화 썰 · 정보</div>
+      </div>
+      <div class="tab-card" id="tab_shorts" onclick="setFilter('shorts')">
+        <div class="tab-top">
+          <span class="tab-label" style="color:#fb7185">🎬 쇼츠 / 릴스용</span>
+          <span class="tab-num" id="cnt_shorts" style="color:#fb7185)">0</span>
+        </div>
+        <div class="tab-caption">영화·드라마 클립 · 숏폼 소재</div>
+      </div>
+      <div class="tab-card" id="tab_etc" onclick="setFilter('etc')">
+        <div class="tab-top">
+          <span class="tab-label" style="color:#c084fc">📝 일반 메모 / 기타</span>
+          <span class="tab-num" id="cnt_etc" style="color:#c084fc">0</span>
+        </div>
+        <div class="tab-caption">일상 메모 · 아이디어 · 북마크</div>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <input id="searchInput" type="text" class="search-input" placeholder="🔍 메모 내용, 링크 제목, 키워드 실시간 검색..." oninput="renderNotes()" />
+    </div>
+
+    <!-- Notes Grid -->
+    <main id="notesContainer" class="notes-grid"></main>
+  </div>
+
+  <!-- GitHub & Jev Config Modal -->
+  <div id="configModal" class="modal-bg" onclick="if(event.target===this) closeConfigModal()">
+    <div class="modal-card">
+      <h3>⚙️ GitHub 클라우드 DB & Jev API 연결</h3>
+      <p style="font-size:12px; color:var(--sub); margin-bottom:14px; line-height:1.5;">
+        원클릭 자동 연결 링크로 접속하면 아래 값이 자동 세팅됩니다. 모든 메모와 링크 데이터는 휴대폰 용량을 쓰지 않고 <b>GitHub Gist DB</b>에 직접 저장됩니다.
+      </p>
+      <label class="field-label">GitHub Gist ID</label>
+      <input id="cfgGistId" type="text" class="field-input" placeholder="bd2c27044f22d3fb1e1d9102f1e1c7f6" />
+
+      <label class="field-label">GitHub Access Token</label>
+      <input id="cfgGhToken" type="password" class="field-input" placeholder="GitHub Token" />
+
+      <label class="field-label">TypeSafe AI Jev API Key</label>
+      <input id="cfgJevKey" type="password" class="field-input" placeholder="apikey_..." />
+
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn" onclick="closeConfigModal()">닫기</button>
+        <button class="btn-submit" style="padding:9px 18px;" onclick="saveConfig()">저장 및 연결</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // In-memory state fetched directly from GitHub Gist DB (0MB phone storage used for items!)
+    let cloudItems = [];
+    let currentFilter = 'all';
+    let manualOpt = 'auto';
+    let deferredPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('pwaInstallBtn').style.display = 'inline-flex';
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('pwaInstallBtn').style.display = 'none';
+    }
+
+    function getCreds() {
+      return {
+        gistId: localStorage.getItem('dg_gist_id') || 'bd2c27044f22d3fb1e1d9102f1e1c7f6',
+        ghToken: localStorage.getItem('dg_gh_token') || '',
+        jevKey: localStorage.getItem('dg_jev_key') || ''
+      };
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      // 1. Check if opened with #setup=... one-click connection hash
+      if (window.location.hash && window.location.hash.startsWith('#setup=')) {
+        try {
+          const raw = decodeURIComponent(window.location.hash.slice(7));
+          const parsed = JSON.parse(atob(raw));
+          if (parsed.g) localStorage.setItem('dg_gist_id', parsed.g);
+          if (parsed.t) localStorage.setItem('dg_gh_token', parsed.t);
+          if (parsed.j) localStorage.setItem('dg_jev_key', parsed.j);
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (e) {}
+      }
+
+      const creds = getCreds();
+      if (!creds.ghToken) {
+        openConfigModal();
+      } else {
+        await pullCloudDB(false);
+      }
+
+      // 2. Check if shared from Instagram / YouTube via Web Share Target (?url=...&text=...&title=...)
+      const params = new URLSearchParams(window.location.search);
+      const qUrl = params.get('url') || '';
+      const qText = params.get('text') || '';
+      const qTitle = params.get('title') || '';
+      const shared = [qUrl, qText, qTitle].filter(Boolean).join(' ').trim();
+      if (shared) {
+        document.getElementById('noteInput').value = shared;
+        history.replaceState(null, '', window.location.pathname);
+        if (getCreds().ghToken) {
+          saveNoteOrLink();
+        }
+      }
+    });
+
+    function setManualOpt(opt) {
+      manualOpt = opt;
+      ['auto', 'card_news', 'shorts', 'etc'].forEach(k => {
+        document.getElementById('opt_' + k).classList.toggle('active', k === opt);
+      });
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      ['all', 'card_news', 'shorts', 'etc'].forEach(k => {
+        document.getElementById('tab_' + k).classList.toggle('active', k === cat);
+      });
+      renderNotes();
+    }
+
+    async function pullCloudDB(showAlert) {
+      const { gistId, ghToken } = getCreds();
+      if (!gistId || !ghToken) return;
+
+      const pill = document.getElementById('cloudStatusPill');
+      pill.textContent = '⏳ GitHub 불러오는 중...';
+
+      try {
+        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+          headers: {
+            'Authorization': 'Bearer ' + ghToken,
+            'Accept': 'application/vnd.github+json'
+          },
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('GitHub 인증 확인 필요');
+        const data = await res.json();
+        const fileObj = data.files['donggobi_db.json'];
+        if (fileObj && fileObj.content) {
+          const parsed = JSON.parse(fileObj.content);
+          cloudItems = Array.isArray(parsed.items) ? parsed.items : [];
+        }
+        pill.textContent = `🐙 GitHub 실시간 연동 (${cloudItems.length}개)`;
+        renderNotes();
+        if (showAlert) alert(`GitHub 클라우드에서 ${cloudItems.length}개 항목을 불러왔습니다!`);
+      } catch (e) {
+        pill.textContent = '⚠️ 연동 설정 확인 필요';
+      }
+    }
+
+    async function pushCloudDB() {
+      const { gistId, ghToken } = getCreds();
+      if (!gistId || !ghToken) {
+        openConfigModal();
+        return false;
+      }
+      const pill = document.getElementById('cloudStatusPill');
+      pill.textContent = '⏳ GitHub 저장 중...';
+      try {
+        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': 'Bearer ' + ghToken,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            files: {
+              'donggobi_db.json': {
+                content: JSON.stringify({
+                  items: cloudItems,
+                  updated_at: new Date().toISOString().slice(0, 19).replace('T', ' ')
+                }, null, 2)
+              }
+            }
+          })
+        });
+        if (res.ok) {
+          pill.textContent = `🐙 GitHub 저장 완료 (${cloudItems.length}개)`;
+          return true;
+        }
+      } catch (e) {}
+      pill.textContent = '⚠️ GitHub 저장 실패';
+      return false;
+    }
+
+    function detectPlatform(url) {
+      if (!url) return '📝 텍스트 메모';
+      const u = url.toLowerCase();
+      if (u.includes('youtube.com/shorts/')) return 'YouTube Shorts';
+      if (u.includes('youtube.com/') || u.includes('youtu.be/')) return 'YouTube';
+      if (u.includes('instagram.com/reel')) return 'Instagram Reel';
+      if (u.includes('instagram.com/p/')) return 'Instagram 게시물';
+      if (u.includes('instagram.com/')) return 'Instagram';
+      if (u.includes('tiktok.com/')) return 'TikTok';
+      return '웹 링크';
+    }
+
+    async function classifyWithJev(url, memoText, platformLabel) {
+      const { jevKey } = getCreds();
+      const t0 = performance.now();
+      let title = '';
+      let author = '';
+      let thumb = '';
+
+      if (url && (url.includes('youtube.com') || url.includes('youtu.be'))) {
+        try {
+          const r = await fetch('https://noembed.com/embed?url=' + encodeURIComponent(url));
+          if (r.ok) {
+            const d = await r.json();
+            title = d.title || '';
+            author = d.author_name || '';
+            thumb = d.thumbnail_url || '';
+          }
+        } catch (e) {}
+      }
+
+      if (!title) {
+        title = memoText ? memoText.split('\n')[0].slice(0, 75) : `${platformLabel} (${url.slice(0, 45)})`;
+      }
+
+      if (jevKey) {
+        try {
+          const res = await fetch('https://api.typesafe.ai/v1/systemone', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + jevKey
+            },
+            body: JSON.stringify({
+              model: 'jev-latest',
+              state: {
+                url: url || '(링크 없는 순수 메모)',
+                platform: platformLabel,
+                title: title,
+                author: author,
+                user_memo: memoText || '(별도 메모 없음)'
+              },
+              questions: {
+                category: {
+                  type: 'choice',
+                  instructions: '사용자가 메모장에 적었거나 인스타·유튜브에서 보낸 항목입니다. 어디에 쓰려는 것인지 분류하세요.',
+                  criteria: {
+                    card_news: '카드뉴스(인스타 슬라이드/캐러셀)로 제작할 소재나 기획 메모 (마케팅·비즈니스 분석, 실화 시트콤·썰, 정보·꿀팁 요약)',
+                    shorts: '유튜브 쇼츠나 인스타 릴스 등 숏폼 영상으로 제작할 소재나 대본/레퍼런스 (영화·드라마 명장면, 숏폼 영상 클립, 바이럴 훅)',
+                    etc: '카드뉴스나 쇼츠 제작 목적이 아닌 일반 개인 메모, 할 일, 맛집, 쇼핑, 기타 참고용 기록'
+                  }
+                },
+                sub_type: {
+                  type: 'choice',
+                  instructions: '이 항목의 세부 성격은 무엇입니까?',
+                  criteria: {
+                    biz_insight: '비즈니스·마케팅 분석',
+                    story_sitcom: '실화 사연·시트콤 썰',
+                    movie_clip: '영화·드라마 클립',
+                    tip_tutorial: '정보·꿀팁 요약',
+                    viral_hook: '바이럴 훅·연출 레퍼런스',
+                    general_ref: '일반 메모·개인 보관'
+                  }
+                }
+              }
+            })
+          });
+          const elapsed = Math.round(performance.now() - t0);
+          if (res.ok) {
+            const data = await res.json();
+            const ans = data.answers.category;
+            const subAns = data.answers.sub_type;
+            const cat = ans.choice;
+            const probs = ans.probabilities || { card_news: 0.34, shorts: 0.33, etc: 0.33 };
+            const labels = { card_news: '카드뉴스', shorts: '쇼츠/릴스', etc: '메모/기타' };
+            const subLabels = {
+              biz_insight: '비즈니스·마케팅 분석',
+              story_sitcom: '실화 사연·시트콤 썰',
+              movie_clip: '영화·드라마 클립',
+              tip_tutorial: '정보·꿀팁 요약',
+              viral_hook: '바이럴 훅·연출',
+              general_ref: '일반 메모·보관'
+            };
+            const subKey = subAns ? subAns.choice : 'general_ref';
+            return {
+              category: cat,
+              category_label: labels[cat] || '메모/기타',
+              sub_type: subKey,
+              sub_type_label: subLabels[subKey] || '일반 메모',
+              prob_card_news: probs.card_news || 0,
+              prob_shorts: probs.shorts || 0,
+              prob_etc: probs.etc || 0,
+              title,
+              author,
+              thumbnail_url: thumb,
+              jev_latency_ms: elapsed
+            };
+          }
+        } catch (e) {}
+      }
+
+      // Heuristic fallback
+      const isShorts = platformLabel.includes('Shorts') || platformLabel.includes('Reel');
+      const cat = isShorts ? 'shorts' : (url ? 'card_news' : 'etc');
+      const labels = { card_news: '카드뉴스', shorts: '쇼츠/릴스', etc: '메모/기타' };
+      return {
+        category: cat,
+        category_label: labels[cat],
+        sub_type: 'general_ref',
+        sub_type_label: '일반 메모·보관',
+        prob_card_news: cat === 'card_news' ? 0.8 : 0.1,
+        prob_shorts: cat === 'shorts' ? 0.8 : 0.1,
+        prob_etc: cat === 'etc' ? 0.8 : 0.1,
+        title,
+        author,
+        thumbnail_url: thumb,
+        jev_latency_ms: 10
+      };
+    }
+
+    async function saveNoteOrLink() {
+      const raw = document.getElementById('noteInput').value.trim();
+      if (!raw) return;
+
+      const btn = document.getElementById('saveBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Jev 분류 & GitHub 저장 중...';
+
+      await pullCloudDB(false);
+
+      const urlMatch = raw.match(/https?:\/\/[^\s"'<>]+/);
+      const url = urlMatch ? urlMatch[0] : '';
+      const memoText = url ? raw.replace(url, '').trim() : raw;
+      const platformLabel = detectPlatform(url);
+
+      const jev = await classifyWithJev(url, memoText, platformLabel);
+      const finalCat = manualOpt !== 'auto' ? manualOpt : jev.category;
+      const labels = { card_news: '카드뉴스', shorts: '쇼츠/릴스', etc: '메모/기타' };
+
+      const newItem = {
+        id: Date.now(),
+        url: url,
+        platform_label: platformLabel,
+        title: jev.title,
+        author: jev.author,
+        thumbnail_url: jev.thumbnail_url,
+        user_memo: memoText,
+        category: finalCat,
+        category_label: labels[finalCat] || jev.category_label,
+        sub_type: jev.sub_type,
+        sub_type_label: jev.sub_type_label,
+        prob_card_news: jev.prob_card_news,
+        prob_shorts: jev.prob_shorts,
+        prob_etc: jev.prob_etc,
+        jev_latency_ms: jev.jev_latency_ms,
+        created_at: new Date().toISOString().slice(0, 16).replace('T', ' ')
+      };
+
+      cloudItems.unshift(newItem);
+      renderNotes();
+      await pushCloudDB();
+
+      document.getElementById('noteInput').value = '';
+      btn.disabled = false;
+      btn.textContent = '✅ GitHub 저장 완료!';
+      setTimeout(() => { btn.textContent = '⚡ GitHub에 즉시 저장'; }, 1800);
+    }
+
+    async function updateNoteText(id, val) {
+      const item = cloudItems.find(x => String(x.id) === String(id));
+      if (!item) return;
+      item.user_memo = val;
+      if (!item.url) item.title = val.split('\n')[0].slice(0, 75);
+      await pushCloudDB();
+    }
+
+    async function changeItemCat(id, newCat) {
+      const labels = { card_news: '카드뉴스', shorts: '쇼츠/릴스', etc: '메모/기타' };
+      const item = cloudItems.find(x => String(x.id) === String(id));
+      if (!item) return;
+      item.category = newCat;
+      item.category_label = labels[newCat];
+      renderNotes();
+      await pushCloudDB();
+    }
+
+    async function deleteNote(id) {
+      if (!confirm('이 항목을 GitHub에서 삭제할까요?')) return;
+      cloudItems = cloudItems.filter(x => String(x.id) !== String(id));
+      renderNotes();
+      await pushCloudDB();
+    }
+
+    function renderNotes() {
+      const counts = { all: cloudItems.length, card_news: 0, shorts: 0, etc: 0 };
+      cloudItems.forEach(it => {
+        if (counts[it.category] !== undefined) counts[it.category]++;
+      });
+      document.getElementById('cnt_all').textContent = counts.all;
+      document.getElementById('cnt_card_news').textContent = counts.card_news;
+      document.getElementById('cnt_shorts').textContent = counts.shorts;
+      document.getElementById('cnt_etc').textContent = counts.etc;
+
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const filtered = cloudItems.filter(it => {
+        if (currentFilter !== 'all' && it.category !== currentFilter) return false;
+        if (q) {
+          const hay = `${it.title || ''} ${it.user_memo || ''} ${it.url || ''} ${it.sub_type_label || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const box = document.getElementById('notesContainer');
+      if (!filtered.length) {
+        box.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--sub); background:var(--surface); border:1px dashed var(--border); border-radius:18px;">저장된 메모나 링크가 없습니다.<br/>위 메모장에 아이디어를 적거나 인스타·유튜브에서 공유하기로 보내보세요!</div>`;
+        return;
+      }
+
+      const icons = { card_news: '📰 카드뉴스', shorts: '🎬 쇼츠/릴스', etc: '📝 메모/기타' };
+      box.innerHTML = filtered.map(it => {
+        const pCard = Math.round((it.prob_card_news || 0) * 100);
+        const pShorts = Math.round((it.prob_shorts || 0) * 100);
+        const pEtc = Math.round((it.prob_etc || 0) * 100);
+        const mainP = it.category === 'card_news' ? pCard : (it.category === 'shorts' ? pShorts : pEtc);
+
+        return `
+          <article class="note-card cat-${it.category}">
+            <div class="note-header">
+              <span class="badge ${it.category}">${icons[it.category] || it.category_label} · ${mainP}%</span>
+              <span class="sub-pill">${escapeHtml(it.sub_type_label || '일반 메모')}</span>
+            </div>
+
+            ${it.url ? `
+              <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener" class="thumb-row">
+                ${it.thumbnail_url ? `<img src="${escapeHtml(it.thumbnail_url)}" class="thumb-img" alt="thumb" onerror="this.style.display='none'" />` : ''}
+                <div class="link-info">
+                  <div class="link-plat">🔗 ${escapeHtml(it.platform_label || '링크')}</div>
+                  <div class="link-title">${escapeHtml(it.title || it.url)}</div>
+                  <div class="link-url">${escapeHtml(it.url)}</div>
+                </div>
+              </a>
+            ` : ''}
+
+            <textarea
+              class="note-editable"
+              placeholder="✏️ 여기에 자유롭게 메모를 작성·수정하세요 (포커스가 벗어나면 GitHub에 자동 저장됩니다)"
+              onchange="updateNoteText('${it.id}', this.value)"
+            >${escapeHtml(it.user_memo || (!it.url ? it.title : ''))}</textarea>
+
+            <div class="prob-bar">
+              <div style="width:${pCard}%; background:var(--cardnews)"></div>
+              <div style="width:${pShorts}%; background:var(--shorts)"></div>
+              <div style="width:${pEtc}%; background:var(--etc)"></div>
+            </div>
+            <div class="prob-row">
+              <span>카드뉴스 ${pCard}% · 쇼츠 ${pShorts}% · 메모/기타 ${pEtc}%</span>
+              <span>${escapeHtml((it.created_at || '').slice(0, 16))}</span>
+            </div>
+
+            <div class="note-footer">
+              <div class="sw-group">
+                <button class="sw-btn ${it.category==='card_news'?'active':''}" onclick="changeItemCat('${it.id}','card_news')">📰 카드뉴스</button>
+                <button class="sw-btn ${it.category==='shorts'?'active':''}" onclick="changeItemCat('${it.id}','shorts')">🎬 쇼츠</button>
+                <button class="sw-btn ${it.category==='etc'?'active':''}" onclick="changeItemCat('${it.id}','etc')">📝 메모</button>
+              </div>
+              <button class="sw-btn" onclick="deleteNote('${it.id}')">🗑️</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openConfigModal() {
+      const c = getCreds();
+      document.getElementById('cfgGistId').value = c.gistId;
+      document.getElementById('cfgGhToken').value = c.ghToken;
+      document.getElementById('cfgJevKey').value = c.jevKey;
+      document.getElementById('configModal').style.display = 'flex';
+    }
+    function closeConfigModal() {
+      document.getElementById('configModal').style.display = 'none';
+    }
+    async function saveConfig() {
+      localStorage.setItem('dg_gist_id', document.getElementById('cfgGistId').value.trim());
+      localStorage.setItem('dg_gh_token', document.getElementById('cfgGhToken').value.trim());
+      localStorage.setItem('dg_jev_key', document.getElementById('cfgJevKey').value.trim());
+      closeConfigModal();
+      await pullCloudDB(true);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+  </script>
+</body>
+</html>
