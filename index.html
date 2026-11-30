@@ -518,6 +518,7 @@
     function detectPlatform(url) {
       if (!url) return '할 일';
       const u = url.toLowerCase();
+      if (u.includes('youtube.com/post/')) return 'YouTube 게시글';
       if (u.includes('youtube.com/shorts/')) return 'YouTube Shorts';
       if (u.includes('youtube.com/') || u.includes('youtu.be/')) return 'YouTube';
       if (u.includes('instagram.com/reel')) return 'Instagram Reel';
@@ -532,6 +533,31 @@
       let author = '';
       let thumb = '';
       if (!url) return { title, author, thumb };
+
+      // 0. YouTube Community Post (youtube.com/post/Ugk...)
+      if (url.toLowerCase().includes('youtube.com/post/')) {
+        try {
+          const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
+          const rp = await fetch(proxyUrl);
+          if (rp.ok) {
+            const html = await rp.text();
+            const idx = html.lastIndexOf('"backstagePostRenderer":');
+            if (idx !== -1) {
+              const chunk = html.slice(idx, idx + 15000);
+              const mAuth = chunk.match(/"authorText":\{"runs":\[\{"text":"([^"]+)"/);
+              if (mAuth) author = mAuth[1];
+              const mContent = chunk.match(/"contentText":\{"runs":\[(.*?)\]\s*[,}]/s);
+              if (mContent) {
+                const runMatches = [...mContent[1].matchAll(/"text":"((?:[^"\\]|\\.)*)"/g)];
+                const txt = runMatches.map(m => m[1]).join('').trim();
+                if (txt) title = txt.split('\n')[0].slice(0, 100);
+              }
+              const mImg = chunk.match(/(https:\/\/yt3\.ggpht\.com\/[a-zA-Z0-9_\-]+)=s\d+/);
+              if (mImg) thumb = mImg[1] + '=s1024-nd-v1';
+            }
+          }
+        } catch (e) {}
+      }
 
       try {
         const cleanUrl = url.includes('instagram.com/') ? url.split('?')[0] : url;
