@@ -624,6 +624,11 @@
         openConfigModal();
       } else {
         await pullCloudDB(false);
+        setInterval(() => {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          pullCloudDB(false);
+        }, 5000);
       }
 
       const params = new URLSearchParams(window.location.search);
