@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>준수메모장 — 한눈에 보는 썸네일 보드 & 날짜별 할 일</title>
+  <title>준수메모장</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -12,15 +12,10 @@
     :root {
       --bg: #080b12;
       --surface: #111726;
-      --surface-hover: #172033;
       --border: #222e46;
       --text: #f8fafc;
       --sub: #94a3b8;
       --accent: #6366f1;
-      --cardnews: #0ea5e9;
-      --shorts: #f43f5e;
-      --todo: #22c55e;
-      --etc: #a855f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
     body {
@@ -35,13 +30,12 @@
       padding: 20px 16px;
     }
 
-    /* Minimal Top Bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
     .brand {
@@ -50,32 +44,32 @@
       gap: 10px;
     }
     .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
     }
     .brand-title {
       font-size: 20px;
       font-weight: 900;
-      letter-spacing: -0.4px;
     }
     .sync-dot {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #4ade80;
       background: rgba(34,197,94,0.14);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 99px;
       font-weight: 700;
     }
     .top-btns {
       display: flex;
       gap: 6px;
+      align-items: center;
     }
     .btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--sub);
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
@@ -83,21 +77,20 @@
     }
     .btn:hover { color: #fff; border-color: var(--accent); }
 
-    /* Clean Quick Input Bar */
     .input-bar {
       display: flex;
       gap: 8px;
       background: var(--surface);
       border: 1px solid #2d3d5e;
       padding: 11px;
-      border-radius: 16px;
-      margin-bottom: 20px;
+      border-radius: 15px;
+      margin-bottom: 22px;
       align-items: center;
       flex-wrap: wrap;
     }
     .main-input {
-      flex: 2;
-      min-width: 220px;
+      flex: 2.2;
+      min-width: 210px;
       background: #080b12;
       border: 1px solid var(--border);
       color: var(--text);
@@ -108,8 +101,8 @@
     }
     .main-input:focus { border-color: var(--accent); }
     .memo-input-top {
-      flex: 1.1;
-      min-width: 160px;
+      flex: 1;
+      min-width: 150px;
       background: #080b12;
       border: 1px solid var(--border);
       color: #fde047;
@@ -130,78 +123,36 @@
       white-space: nowrap;
     }
 
-    /* Filter Tabs */
-    .mode-tabs {
+    .sec-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #e2e8f0;
+      margin-bottom: 12px;
       display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
     }
-    .tab-group {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .tab-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--sub);
-      padding: 9px 15px;
-      border-radius: 11px;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .tab-pill .cnt {
-      background: rgba(255,255,255,0.08);
-      padding: 2px 7px;
-      border-radius: 99px;
-      font-size: 11.5px;
-    }
-    .tab-pill.active { background: #1e293b; color: #fff; border-color: #fff; }
-    .tab-pill.active-card_news { background: rgba(14,165,233,0.18); color: #38bdf8; border-color: #38bdf8; }
-    .tab-pill.active-shorts { background: rgba(244,63,94,0.18); color: #fb7185; border-color: #fb7185; }
-    .tab-pill.active-todo { background: rgba(34,197,94,0.18); color: #4ade80; border-color: #4ade80; }
-    .tab-pill.active-etc { background: rgba(168,85,247,0.18); color: #c084fc; border-color: #c084fc; }
 
-    .search-mini {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 11px;
-      font-size: 13px;
-      width: 210px;
-      outline: none;
-    }
-
-    /* ==========================================
-       1. 날짜별 할 일 (To-Do) 깔끔한 체크리스트
-       ========================================== */
+    /* 1. 날짜별 할 일 */
     .todo-section {
       margin-bottom: 26px;
     }
     .date-group {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 18px;
+      border-radius: 15px;
+      padding: 14px 16px;
       margin-bottom: 12px;
     }
     .date-header {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 900;
       color: #4ade80;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 8px;
+      padding-bottom: 7px;
       border-bottom: 1px solid rgba(255,255,255,0.07);
     }
     .todo-row {
@@ -209,10 +160,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 6px;
+      padding: 8px 6px;
       border-radius: 9px;
     }
-    .todo-row:hover { background: rgba(255,255,255,0.03); }
     .todo-left {
       display: flex;
       align-items: center;
@@ -244,7 +194,7 @@
       text-decoration: line-through;
       color: #64748b;
     }
-    .todo-time { font-size: 11.5px; color: var(--sub); margin-right: 4px; }
+    .todo-time { font-size: 11px; color: var(--sub); margin-right: 4px; }
     .btn-del-tiny {
       background: transparent;
       border: none;
@@ -252,16 +202,12 @@
       font-size: 14px;
       cursor: pointer;
       padding: 4px 7px;
-      border-radius: 6px;
     }
-    .btn-del-tiny:hover { color: #f43f5e; }
 
-    /* ==========================================
-       2. 대형 썸네일 중심 레퍼런스 카드 그리드
-       ========================================== */
+    /* 2. 대형 썸네일 카드 */
     .visual-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
       gap: 18px;
     }
     @media (max-width: 480px) {
@@ -279,7 +225,7 @@
     .poster-thumb {
       position: relative;
       width: 100%;
-      height: 280px;
+      height: 295px;
       background: #05070b;
       display: block;
       overflow: hidden;
@@ -304,43 +250,6 @@
       font-weight: 800;
       line-height: 1.45;
     }
-    .purpose-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 3;
-      padding: 6px 13px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-      border: none;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.55);
-    }
-    .purpose-badge.card_news { background: #0284c7; color: #fff; }
-    .purpose-badge.shorts { background: #e11d48; color: #fff; }
-    .purpose-badge.etc { background: #7e22ce; color: #fff; }
-    .purpose-badge.todo { background: #16a34a; color: #fff; }
-
-    .card-del-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 3;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.72);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: #cbd5e1;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card-del-btn:hover { background: #e11d48; color: #fff; }
-
     .platform-tag {
       position: absolute;
       bottom: 10px;
@@ -353,15 +262,14 @@
       padding: 4px 9px;
       border-radius: 7px;
     }
-
     .poster-info {
-      padding: 15px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
     .poster-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       color: #f8fafc;
       line-height: 1.4;
@@ -399,9 +307,8 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-use-done:hover { background: #e11d48; color: #fff; }
 
-    /* Settings Modal */
+    /* Config Modal */
     .modal-bg {
       display: none;
       position: fixed;
@@ -416,7 +323,7 @@
       background: var(--surface);
       border: 1px solid #334155;
       border-radius: 20px;
-      max-width: 460px;
+      max-width: 440px;
       width: 100%;
       padding: 20px;
     }
@@ -439,73 +346,50 @@
       <div class="brand">
         <img src="./icon-192.png" alt="준수메모장" />
         <span class="brand-title">준수메모장</span>
-        <span class="sync-dot" id="cloudStatusPill">🐙 실시간 연동</span>
+        <span class="sync-dot" id="cloudStatusPill">🐙 연동중</span>
       </div>
       <div class="top-btns">
         <button class="btn" onclick="clearCompletedTodos()" style="color:#fda4af;">🗑️ 완료 할일 정리</button>
-        <button class="btn" onclick="pullCloudDB(true)">🔄 새로고침</button>
-        <button class="btn" onclick="openConfigModal()">⚙️ 설정</button>
+        <button class="btn" onclick="pullCloudDB()">🔄 새로고침</button>
+        <button class="btn" onclick="openConfigModal()">⚙️</button>
       </div>
     </header>
 
-    <!-- Clean Quick Input Bar -->
     <div class="input-bar">
       <input
         id="noteInput"
         type="text"
         class="main-input"
-        placeholder="인스타·유튜브 링크 또는 오늘 할 일(To-Do) 입력..."
+        placeholder="오늘 할 일(To-Do)을 적거나 인스타·유튜브 링크 붙여넣기..."
         onkeydown="if(event.key==='Enter') saveNoteOrLink()"
       />
       <input
         id="memoInputTop"
         type="text"
         class="memo-input-top"
-        placeholder="뭘 만들지 한 줄 메모 (선택)"
+        placeholder="한 줄 메모 (선택)"
         onkeydown="if(event.key==='Enter') saveNoteOrLink()"
       />
-      <button id="saveBtn" class="btn-add" onclick="saveNoteOrLink()">+ 저장</button>
+      <button id="saveBtn" class="btn-add" onclick="saveNoteOrLink()">+ 추가</button>
     </div>
 
-    <!-- Category Filter Pills -->
-    <div class="mode-tabs">
-      <div class="tab-group">
-        <button class="tab-pill active" id="tab_all" onclick="setFilter('all')">
-          🗂️ 전체 <span class="cnt" id="cnt_all">0</span>
-        </button>
-        <button class="tab-pill" id="tab_card_news" onclick="setFilter('card_news')">
-          📰 카드뉴스 <span class="cnt" id="cnt_card_news">0</span>
-        </button>
-        <button class="tab-pill" id="tab_shorts" onclick="setFilter('shorts')">
-          🎬 쇼츠 <span class="cnt" id="cnt_shorts">0</span>
-        </button>
-        <button class="tab-pill" id="tab_todo" onclick="setFilter('todo')">
-          ✅ 날짜별 할 일 <span class="cnt" id="cnt_todo">0</span>
-        </button>
-        <button class="tab-pill" id="tab_etc" onclick="setFilter('etc')">
-          📌 기타 <span class="cnt" id="cnt_etc">0</span>
-        </button>
-      </div>
-      <input id="searchInput" type="text" class="search-mini" placeholder="🔍 검색..." oninput="renderAll()" />
-    </div>
-
-    <!-- 1. 날짜별 할 일 체크리스트 -->
+    <!-- 1. 날짜별 할 일 -->
     <section id="todoSection" class="todo-section" style="display:none;"></section>
 
-    <!-- 2. 대형 썸네일 레퍼런스 카드 그리드 -->
+    <!-- 2. 보낸 링크 썸네일 보드 -->
+    <div class="sec-title">
+      <span>🖼️ 저장한 인스타 · 유튜브 링크 (<span id="linkCount">0</span>)</span>
+    </div>
     <main id="notesContainer" class="visual-grid"></main>
   </div>
 
-  <!-- GitHub & Jev Config Modal -->
   <div id="configModal" class="modal-bg" onclick="if(event.target===this) closeConfigModal()">
     <div class="modal-card">
-      <h3 style="margin-bottom:12px;">⚙️ GitHub & Jev 연결</h3>
+      <h3 style="margin-bottom:12px;">⚙️ GitHub 클라우드 연결</h3>
       <label class="field-label">GitHub Gist ID</label>
       <input id="cfgGistId" type="text" class="field-input" />
       <label class="field-label">GitHub Access Token</label>
       <input id="cfgGhToken" type="password" class="field-input" />
-      <label class="field-label">TypeSafe AI Jev API Key</label>
-      <input id="cfgJevKey" type="password" class="field-input" />
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button class="btn" onclick="closeConfigModal()">닫기</button>
         <button class="btn-add" style="padding:9px 18px;" onclick="saveConfig()">저장</button>
@@ -515,14 +399,6 @@
 
   <script>
     let cloudItems = [];
-    let currentFilter = 'all';
-
-    const CAT_LABELS = {
-      todo: '할 일',
-      card_news: '카드뉴스',
-      shorts: '쇼츠/릴스',
-      etc: '기타'
-    };
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -531,8 +407,7 @@
     function getCreds() {
       return {
         gistId: localStorage.getItem('dg_gist_id') || 'bd2c27044f22d3fb1e1d9102f1e1c7f6',
-        ghToken: localStorage.getItem('dg_gh_token') || '',
-        jevKey: localStorage.getItem('dg_jev_key') || ''
+        ghToken: localStorage.getItem('dg_gh_token') || ''
       };
     }
 
@@ -543,7 +418,6 @@
           const parsed = JSON.parse(atob(raw));
           if (parsed.g) localStorage.setItem('dg_gist_id', parsed.g);
           if (parsed.t) localStorage.setItem('dg_gh_token', parsed.t);
-          if (parsed.j) localStorage.setItem('dg_jev_key', parsed.j);
           history.replaceState(null, '', window.location.pathname + window.location.search);
         } catch (e) {}
       }
@@ -552,11 +426,11 @@
       if (!creds.ghToken) {
         openConfigModal();
       } else {
-        await pullCloudDB(false);
+        await pullCloudDB();
         setInterval(() => {
           const tag = document.activeElement ? document.activeElement.tagName : '';
           if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-          pullCloudDB(false);
+          pullCloudDB();
         }, 5000);
       }
 
@@ -574,16 +448,7 @@
       }
     });
 
-    function setFilter(cat) {
-      currentFilter = cat;
-      ['all', 'card_news', 'shorts', 'todo', 'etc'].forEach(k => {
-        const el = document.getElementById('tab_' + k);
-        el.className = 'tab-pill' + (k === cat ? (k === 'all' ? ' active' : ' active-' + k) : '');
-      });
-      renderAll();
-    }
-
-    async function pullCloudDB(showAlert) {
+    async function pullCloudDB() {
       const { gistId, ghToken } = getCreds();
       if (!gistId || !ghToken) return;
       try {
@@ -601,7 +466,7 @@
           const parsed = JSON.parse(fileObj.content);
           cloudItems = Array.isArray(parsed.items) ? parsed.items : [];
         }
-        document.getElementById('cloudStatusPill').textContent = `🐙 ${cloudItems.length}개 연동됨`;
+        document.getElementById('cloudStatusPill').textContent = `🐙 ${cloudItems.length}개`;
         renderAll();
       } catch (e) {}
     }
@@ -638,7 +503,7 @@
     }
 
     function detectPlatform(url) {
-      if (!url) return '할 일 / 메모';
+      if (!url) return '할 일';
       const u = url.toLowerCase();
       if (u.includes('youtube.com/shorts/')) return 'YouTube Shorts';
       if (u.includes('youtube.com/') || u.includes('youtu.be/')) return 'YouTube';
@@ -646,17 +511,15 @@
       if (u.includes('instagram.com/p/')) return 'Instagram 게시물';
       if (u.includes('instagram.com/')) return 'Instagram';
       if (u.includes('tiktok.com/')) return 'TikTok';
-      return '웹 링크';
+      return '링크';
     }
 
-    async function fetchThumbnailAndMeta(url, platformLabel) {
+    async function fetchThumbnailAndMeta(url) {
       let title = '';
-      let description = '';
       let author = '';
       let thumb = '';
-      if (!url) return { title, description, author, thumb };
+      if (!url) return { title, author, thumb };
 
-      // 1. Try Microlink API (works for Instagram Reels/Posts, YouTube, TikTok, News!)
       try {
         const cleanUrl = url.includes('instagram.com/') ? url.split('?')[0] : url;
         const r = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(cleanUrl));
@@ -669,17 +532,14 @@
           if (url.includes('instagram.com') && desc) {
             const m = desc.match(/:\s*["“”](.+?)["“”]?$/s);
             const cap = m ? m[1].trim() : desc;
-            title = cap.split('\n')[0].slice(0, 90);
-            description = cap.slice(0, 1000);
-          } else {
-            if (t) title = t.slice(0, 100);
-            if (desc) description = desc.slice(0, 1000);
+            title = cap.split('\n')[0].slice(0, 95);
+          } else if (t) {
+            title = t.slice(0, 100);
           }
           if (d.author) author = d.author;
         }
       } catch (e) {}
 
-      // 2. Fallback to noembed for YouTube
       if ((!title || !thumb) && (url.includes('youtube.com') || url.includes('youtu.be'))) {
         try {
           const r2 = await fetch('https://noembed.com/embed?url=' + encodeURIComponent(url));
@@ -692,76 +552,7 @@
         } catch (e) {}
       }
 
-      return { title, description, author, thumb };
-    }
-
-    async function classifyWithJev(url, memoText, platformLabel) {
-      const { jevKey } = getCreds();
-      const meta = await fetchThumbnailAndMeta(url, platformLabel);
-      const title = meta.title || (memoText ? memoText.split('\n')[0].slice(0, 80) : `${platformLabel}`);
-
-      if (jevKey) {
-        try {
-          const criteriaObj = url
-            ? {
-                card_news: '카드뉴스 제작용 소재: 익명 커뮤니티(익판 등) 게시글·댓글, 실화 사연·유머·시트콤 썰, 웹툰·일러스트·캐릭터 그림, 마케팅·비즈니스·정보·꿀팁 정리 등 텍스트/사연/글/정보 중심 콘텐츠 (인스타 릴스 링크라도 사연/썰/익판/일러스트/정보 글이면 무조건 card_news!)',
-                shorts: '쇼츠 영상 제작용 소재: 텍스트 사연이나 카드뉴스가 아니라, 실제 카메라로 촬영된 영화·드라마·예능 명장면, 실제 배우나 인물이 등장해 연기하거나 움직이는 실사 동영상 클립',
-                etc: '카드뉴스나 쇼츠 제작 목적이 아닌 네이버 지도 맛집, 쇼핑몰 상품 등 기타 단순 북마크'
-              }
-            : {
-                todo: '할 일(To-Do), 일정, 약속, 처리해야 할 업무, 체크리스트 (예: ~하기, 오늘/내일 해야 할 일)',
-                card_news: '인스타그램 카드뉴스(슬라이드) 기획 메모',
-                shorts: '유튜브 쇼츠나 인스타 릴스 대본/아이디어 메모',
-                etc: '일반 개인 메모'
-              };
-
-          const res = await fetch('https://api.typesafe.ai/v1/systemone', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer ' + jevKey
-            },
-            body: JSON.stringify({
-              model: 'jev-latest',
-              state: {
-                title: title,
-                description: meta.description || '',
-                author: meta.author || '',
-                user_memo: memoText || '(별도 메모 없음 - 제목과 본문 내용이 사연/썰/글/정보인지 실사 촬영 영상인지로 판단)'
-              },
-              questions: {
-                category: {
-                  type: 'choice',
-                  instructions: '사용자가 저장한 콘텐츠입니다. 텍스트/사연/썰/커뮤니티 글/정보 중심의 카드뉴스 소재(card_news)인지, 실사 영화/드라마/촬영 영상 중심의 쇼츠 소재(shorts)인지 분류하세요.',
-                  criteria: criteriaObj
-                }
-              }
-            })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            const cat = data.answers.category.choice;
-            return {
-              category: cat,
-              category_label: CAT_LABELS[cat] || '기타',
-              title,
-              author: meta.author,
-              thumbnail_url: meta.thumb
-            };
-          }
-        } catch (e) {}
-      }
-
-      const isShorts = platformLabel.includes('Shorts') || platformLabel.includes('Reel');
-      const isTodo = !url;
-      const cat = isTodo ? 'todo' : (isShorts ? 'shorts' : 'card_news');
-      return {
-        category: cat,
-        category_label: CAT_LABELS[cat],
-        title,
-        author: meta.author,
-        thumbnail_url: meta.thumb
-      };
+      return { title, author, thumb };
     }
 
     async function saveNoteOrLink() {
@@ -771,9 +562,9 @@
 
       const btn = document.getElementById('saveBtn');
       btn.disabled = true;
-      btn.textContent = '분류 중...';
+      btn.textContent = '저장 중...';
 
-      await pullCloudDB(false);
+      await pullCloudDB();
 
       const urlMatch = raw.match(/https?:\/\/[^\s"'<>]+/);
       const url = urlMatch ? urlMatch[0] : '';
@@ -781,19 +572,18 @@
       const memoText = [extraText, topMemo].filter(Boolean).join(' ').trim();
       const platformLabel = detectPlatform(url);
 
-      const jev = await classifyWithJev(url, memoText, platformLabel);
-      const finalCat = url ? jev.category : (currentFilter !== 'all' ? currentFilter : jev.category);
+      const meta = await fetchThumbnailAndMeta(url);
 
       const newItem = {
         id: Date.now(),
         url: url,
         platform_label: platformLabel,
-        title: jev.title || memoText || url,
-        author: jev.author || '',
-        thumbnail_url: jev.thumbnail_url || '',
+        title: meta.title || memoText || url,
+        author: meta.author || '',
+        thumbnail_url: meta.thumb || '',
         user_memo: url ? memoText : (memoText || raw),
-        category: finalCat,
-        category_label: CAT_LABELS[finalCat] || '기타',
+        category: url ? 'card_news' : 'todo',
+        category_label: url ? '링크' : '할 일',
         status: 'todo',
         created_at: new Date().toISOString().slice(0, 16).replace('T', ' ')
       };
@@ -805,7 +595,7 @@
       document.getElementById('noteInput').value = '';
       document.getElementById('memoInputTop').value = '';
       btn.disabled = false;
-      btn.textContent = '+ 저장';
+      btn.textContent = '+ 추가';
     }
 
     function formatKoreanDateHeader(dateStr) {
@@ -828,48 +618,18 @@
     }
 
     function renderAll() {
-      const counts = { all: cloudItems.length, card_news: 0, shorts: 0, todo: 0, etc: 0 };
-      cloudItems.forEach(it => {
-        const c = it.category || 'etc';
-        if (counts[c] !== undefined) counts[c]++;
-        else counts.etc++;
-      });
-      document.getElementById('cnt_all').textContent = counts.all;
-      document.getElementById('cnt_card_news').textContent = counts.card_news;
-      document.getElementById('cnt_shorts').textContent = counts.shorts;
-      document.getElementById('cnt_todo').textContent = counts.todo;
-      document.getElementById('cnt_etc').textContent = counts.etc;
+      const todos = cloudItems.filter(it => !it.url);
+      const links = cloudItems.filter(it => Boolean(it.url));
 
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const searched = cloudItems.filter(it => {
-        if (!q) return true;
-        return `${it.title || ''} ${it.user_memo || ''} ${it.url || ''}`.toLowerCase().includes(q);
-      });
-
-      const todos = searched.filter(it => it.category === 'todo' && !it.url);
-      const links = searched.filter(it => !(it.category === 'todo' && !it.url));
-
-      if (currentFilter === 'todo') {
-        renderTodoByDate(todos, true);
-        document.getElementById('notesContainer').innerHTML = '';
-      } else if (currentFilter === 'all') {
-        renderTodoByDate(todos, false);
-        renderPosterCards(links);
-      } else {
-        document.getElementById('todoSection').style.display = 'none';
-        renderPosterCards(links.filter(it => it.category === currentFilter));
-      }
+      document.getElementById('linkCount').textContent = links.length;
+      renderTodoByDate(todos);
+      renderPosterCards(links);
     }
 
-    function renderTodoByDate(todos, showEmpty) {
+    function renderTodoByDate(todos) {
       const sec = document.getElementById('todoSection');
       if (!todos.length) {
-        if (showEmpty) {
-          sec.style.display = 'block';
-          sec.innerHTML = `<div class="date-group" style="text-align:center; color:var(--sub); padding:40px;">등록된 할 일이 없습니다. 위 입력창에 오늘 할 일을 입력해 보세요!</div>`;
-        } else {
-          sec.style.display = 'none';
-        }
+        sec.style.display = 'none';
         return;
       }
 
@@ -893,7 +653,7 @@
             </div>
             ${list.map(t => {
               const isDone = t.status === 'done';
-              const text = t.user_memo || t.title || t.url;
+              const text = t.user_memo || t.title;
               const timePart = (t.created_at || '').slice(11, 16);
               return `
                 <div class="todo-row ${isDone ? 'done' : ''}">
@@ -916,48 +676,21 @@
     function renderPosterCards(items) {
       const box = document.getElementById('notesContainer');
       if (!items.length) {
-        box.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:55px 20px; color:var(--sub); background:var(--surface); border-radius:18px; border:1px dashed var(--border);">저장된 링크가 없습니다.</div>`;
+        box.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:55px 20px; color:var(--sub); background:var(--surface); border-radius:18px; border:1px dashed var(--border);">저장된 링크가 없습니다. 인스타·유튜브에서 준수메모장으로 공유해 보세요!</div>`;
         return;
       }
 
-      const badgeText = {
-        card_news: '📰 카드뉴스 제작용',
-        shorts: '🎬 쇼츠 제작용',
-        etc: '📌 기타 보관',
-        todo: '✅ 할 일'
-      };
-      const nextCatMap = {
-        card_news: 'shorts',
-        shorts: 'etc',
-        etc: 'card_news'
-      };
-
       box.innerHTML = items.map(it => {
         const thumbSrc = resolveThumbUrl(it);
-        const nextCat = nextCatMap[it.category] || 'card_news';
-
         return `
           <article class="poster-card">
-            <div class="poster-thumb">
-              <button
-                class="purpose-badge ${it.category}"
-                onclick="cycleCat('${it.id}', '${nextCat}')"
-                title="클릭하면 [카드뉴스 ↔ 쇼츠 ↔ 기타] 전환"
-              >
-                ${badgeText[it.category] || '📌 기타'}
-              </button>
-
-              <button class="card-del-btn" onclick="deleteNote('${it.id}')">✕</button>
-
-              <a href="${escapeHtml(it.url || '#')}" target="_blank" rel="noopener" style="display:block; width:100%; height:100%; text-decoration:none;">
-                ${thumbSrc
-                  ? `<img src="${escapeHtml(thumbSrc)}" alt="썸네일" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'no-thumb-box\\'>${escapeHtml(it.title)}</div>'" />`
-                  : `<div class="no-thumb-box">${escapeHtml(it.title || it.url)}</div>`
-                }
-              </a>
-
+            <a href="${escapeHtml(it.url || '#')}" target="_blank" rel="noopener" class="poster-thumb" style="text-decoration:none;">
+              ${thumbSrc
+                ? `<img src="${escapeHtml(thumbSrc)}" alt="썸네일" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'no-thumb-box\\'>${escapeHtml(it.title)}</div>'" />`
+                : `<div class="no-thumb-box">${escapeHtml(it.title || it.url)}</div>`
+              }
               <span class="platform-tag">${escapeHtml(it.platform_label || '링크')}${it.author ? ' · ' + escapeHtml(it.author) : ''}</span>
-            </div>
+            </a>
 
             <div class="poster-info">
               <a href="${escapeHtml(it.url || '#')}" target="_blank" rel="noopener" class="poster-title">
@@ -968,24 +701,15 @@
                   type="text"
                   class="intent-memo"
                   value="${escapeHtml(it.user_memo || '')}"
-                  placeholder="✏️ 이걸로 뭘 만들지 한 줄 메모..."
+                  placeholder="✏️ 한 줄 메모..."
                   onchange="updateMemo('${it.id}', this.value)"
                 />
-                <button class="btn-use-done" onclick="deleteNote('${it.id}')">🗑️ 사용완료·삭제</button>
+                <button class="btn-use-done" onclick="deleteNote('${it.id}')">🗑️ 지우기</button>
               </div>
             </div>
           </article>
         `;
       }).join('');
-    }
-
-    async function cycleCat(id, nextCat) {
-      const item = cloudItems.find(x => String(x.id) === String(id));
-      if (!item) return;
-      item.category = nextCat;
-      item.category_label = CAT_LABELS[nextCat];
-      renderAll();
-      await pushCloudDB();
     }
 
     async function toggleDone(id) {
@@ -1010,7 +734,7 @@
     }
 
     async function clearCompletedTodos() {
-      cloudItems = cloudItems.filter(x => !(x.category === 'todo' && x.status === 'done'));
+      cloudItems = cloudItems.filter(x => !(!x.url && x.status === 'done'));
       renderAll();
       await pushCloudDB();
     }
@@ -1019,7 +743,6 @@
       const c = getCreds();
       document.getElementById('cfgGistId').value = c.gistId;
       document.getElementById('cfgGhToken').value = c.ghToken;
-      document.getElementById('cfgJevKey').value = c.jevKey;
       document.getElementById('configModal').style.display = 'flex';
     }
     function closeConfigModal() {
@@ -1028,9 +751,8 @@
     async function saveConfig() {
       localStorage.setItem('dg_gist_id', document.getElementById('cfgGistId').value.trim());
       localStorage.setItem('dg_gh_token', document.getElementById('cfgGhToken').value.trim());
-      localStorage.setItem('dg_jev_key', document.getElementById('cfgJevKey').value.trim());
       closeConfigModal();
-      await pullCloudDB(true);
+      await pullCloudDB();
     }
 
     function escapeHtml(s) {
