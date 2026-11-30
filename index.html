@@ -587,7 +587,7 @@
       const { gistId, ghToken } = getCreds();
       if (!gistId || !ghToken) return;
       try {
-        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+        const res = await fetch(`https://api.github.com/gists/${gistId}?_t=${Date.now()}`, {
           headers: {
             'Authorization': 'Bearer ' + ghToken,
             'Accept': 'application/vnd.github+json'
@@ -699,6 +699,19 @@
 
       if (jevKey) {
         try {
+          const criteriaObj = url
+            ? {
+                card_news: '인스타그램 카드뉴스(슬라이드)로 만들 소재 (마케팅·비즈니스 분석, 실화 사연·시트콤 썰, 정보·꿀팁 요약)',
+                shorts: '유튜브 쇼츠나 인스타 릴스 등 숏폼 영상으로 만들 소재 (영화·드라마 명장면, 숏폼 영상 클립)',
+                etc: '카드뉴스나 쇼츠 제작 목적이 아닌 기타 단순 북마크'
+              }
+            : {
+                todo: '할 일(To-Do), 일정, 약속, 처리해야 할 업무, 체크리스트 (예: ~하기, 오늘/내일 해야 할 일)',
+                card_news: '인스타그램 카드뉴스(슬라이드) 기획 메모',
+                shorts: '유튜브 쇼츠나 인스타 릴스 대본/아이디어 메모',
+                etc: '일반 개인 메모'
+              };
+
           const res = await fetch('https://api.typesafe.ai/v1/systemone', {
             method: 'POST',
             headers: {
@@ -716,13 +729,8 @@
               questions: {
                 category: {
                   type: 'choice',
-                  instructions: '사용자가 입력한 텍스트나 공유한 링크입니다. 다음 4가지 중 어디에 쓰려는 것인지 분류하세요.',
-                  criteria: {
-                    todo: '할 일(To-Do), 일정, 약속, 처리해야 할 업무, 체크리스트 (예: ~하기, 오늘/내일 해야 할 일)',
-                    card_news: '인스타그램 카드뉴스(슬라이드)로 만들 소재 (마케팅·비즈니스 분석, 실화 사연·시트콤 썰, 정보·꿀팁 요약)',
-                    shorts: '유튜브 쇼츠나 인스타 릴스 등 숏폼 영상으로 만들 소재 (영화·드라마 명장면, 숏폼 영상 클립)',
-                    etc: '위 3가지가 아닌 기타 단순 북마크'
-                  }
+                  instructions: '사용자가 입력한 텍스트나 공유한 링크입니다. 어디에 쓰려는 것인지 분류하세요.',
+                  criteria: criteriaObj
                 }
               }
             })
@@ -771,7 +779,7 @@
       const platformLabel = detectPlatform(url);
 
       const jev = await classifyWithJev(url, memoText, platformLabel);
-      const finalCat = currentFilter !== 'all' ? currentFilter : jev.category;
+      const finalCat = url ? jev.category : (currentFilter !== 'all' ? currentFilter : jev.category);
 
       const newItem = {
         id: Date.now(),
@@ -835,8 +843,8 @@
         return `${it.title || ''} ${it.user_memo || ''} ${it.url || ''}`.toLowerCase().includes(q);
       });
 
-      const todos = searched.filter(it => it.category === 'todo');
-      const links = searched.filter(it => it.category !== 'todo');
+      const todos = searched.filter(it => it.category === 'todo' && !it.url);
+      const links = searched.filter(it => !(it.category === 'todo' && !it.url));
 
       if (currentFilter === 'todo') {
         renderTodoByDate(todos, true);
