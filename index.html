@@ -651,9 +651,10 @@
 
     async function fetchThumbnailAndMeta(url, platformLabel) {
       let title = '';
+      let description = '';
       let author = '';
       let thumb = '';
-      if (!url) return { title, author, thumb };
+      if (!url) return { title, description, author, thumb };
 
       // 1. Try Microlink API (works for Instagram Reels/Posts, YouTube, TikTok, News!)
       try {
@@ -669,8 +670,10 @@
             const m = desc.match(/:\s*["“”](.+?)["“”]?$/s);
             const cap = m ? m[1].trim() : desc;
             title = cap.split('\n')[0].slice(0, 90);
-          } else if (t) {
-            title = t.slice(0, 100);
+            description = cap.slice(0, 1000);
+          } else {
+            if (t) title = t.slice(0, 100);
+            if (desc) description = desc.slice(0, 1000);
           }
           if (d.author) author = d.author;
         }
@@ -689,7 +692,7 @@
         } catch (e) {}
       }
 
-      return { title, author, thumb };
+      return { title, description, author, thumb };
     }
 
     async function classifyWithJev(url, memoText, platformLabel) {
@@ -701,9 +704,9 @@
         try {
           const criteriaObj = url
             ? {
-                card_news: '인스타그램 카드뉴스(슬라이드)로 만들 소재 (마케팅·비즈니스 분석, 실화 사연·시트콤 썰, 정보·꿀팁 요약)',
-                shorts: '유튜브 쇼츠나 인스타 릴스 등 숏폼 영상으로 만들 소재 (영화·드라마 명장면, 숏폼 영상 클립)',
-                etc: '카드뉴스나 쇼츠 제작 목적이 아닌 기타 단순 북마크'
+                card_news: '카드뉴스 제작용 소재: 익명 커뮤니티(익판 등) 게시글·댓글, 실화 사연·유머·시트콤 썰, 웹툰·일러스트·캐릭터 그림, 마케팅·비즈니스·정보·꿀팁 정리 등 텍스트/사연/글/정보 중심 콘텐츠 (인스타 릴스 링크라도 사연/썰/익판/일러스트/정보 글이면 무조건 card_news!)',
+                shorts: '쇼츠 영상 제작용 소재: 텍스트 사연이나 카드뉴스가 아니라, 실제 카메라로 촬영된 영화·드라마·예능 명장면, 실제 배우나 인물이 등장해 연기하거나 움직이는 실사 동영상 클립',
+                etc: '카드뉴스나 쇼츠 제작 목적이 아닌 네이버 지도 맛집, 쇼핑몰 상품 등 기타 단순 북마크'
               }
             : {
                 todo: '할 일(To-Do), 일정, 약속, 처리해야 할 업무, 체크리스트 (예: ~하기, 오늘/내일 해야 할 일)',
@@ -721,15 +724,15 @@
             body: JSON.stringify({
               model: 'jev-latest',
               state: {
-                url: url || '(링크 없는 텍스트)',
-                platform: platformLabel,
                 title: title,
-                user_memo: memoText || '(메모 없음)'
+                description: meta.description || '',
+                author: meta.author || '',
+                user_memo: memoText || '(별도 메모 없음 - 제목과 본문 내용이 사연/썰/글/정보인지 실사 촬영 영상인지로 판단)'
               },
               questions: {
                 category: {
                   type: 'choice',
-                  instructions: '사용자가 입력한 텍스트나 공유한 링크입니다. 어디에 쓰려는 것인지 분류하세요.',
+                  instructions: '사용자가 저장한 콘텐츠입니다. 텍스트/사연/썰/커뮤니티 글/정보 중심의 카드뉴스 소재(card_news)인지, 실사 영화/드라마/촬영 영상 중심의 쇼츠 소재(shorts)인지 분류하세요.',
                   criteria: criteriaObj
                 }
               }
