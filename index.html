@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>동고비 — GitHub 할 일(To-Do) · 메모장 & Jev 링크 분류함</title>
+  <title>동고비 — 한눈에 보는 썸네일 보드 & 날짜별 할 일</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -13,415 +13,376 @@
       --bg: #080b12;
       --surface: #111726;
       --surface-hover: #172033;
-      --border: #23304a;
+      --border: #222e46;
       --text: #f8fafc;
       --sub: #94a3b8;
       --accent: #6366f1;
-      --cardnews: #38bdf8;
-      --cardnews-bg: rgba(56, 189, 248, 0.14);
+      --cardnews: #0ea5e9;
       --shorts: #f43f5e;
-      --shorts-bg: rgba(244, 63, 94, 0.14);
       --todo: #22c55e;
-      --todo-bg: rgba(34, 197, 94, 0.14);
       --etc: #a855f7;
-      --etc-bg: rgba(168, 85, 247, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
     body {
-      background: radial-gradient(circle at 15% 0%, #161e3a 0%, var(--bg) 48%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 80px;
     }
     .container {
-      max-width: 1220px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 18px 14px;
+      padding: 20px 16px;
     }
 
-    /* Top Bar */
+    /* Minimal Top Bar */
     .topbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .brand img {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
     }
     .brand-title {
-      font-size: 19px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.4px;
     }
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.16);
+    .sync-dot {
+      font-size: 11.5px;
       color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--sub);
-      margin-top: 2px;
+      background: rgba(34,197,94,0.14);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-weight: 700;
     }
     .top-btns {
       display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
+      gap: 6px;
     }
     .btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
+      color: var(--sub);
+      padding: 8px 12px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
-    .btn:hover { border-color: var(--accent); background: var(--surface-hover); }
-    .btn-install {
-      display: none;
-      background: linear-gradient(135deg, #16a34a, #059669);
-      border-color: #22c55e;
-      color: #fff;
-    }
+    .btn:hover { color: #fff; border-color: var(--accent); }
 
-    /* Notepad + Todo + Link Input Box */
-    .notepad-box {
-      background: linear-gradient(180deg, rgba(22, 31, 53, 0.94), rgba(17, 23, 38, 0.98));
-      border: 1px solid #304163;
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
-    }
-    .notepad-head {
+    /* Clean Quick Input Bar */
+    .input-bar {
       display: flex;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid #2d3d5e;
+      padding: 11px;
+      border-radius: 16px;
+      margin-bottom: 20px;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
       flex-wrap: wrap;
-      gap: 6px;
     }
-    .notepad-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #e2e8f0;
-    }
-    .notepad-sub {
-      font-size: 11.5px;
-      color: var(--sub);
-    }
-    .memo-textarea {
-      width: 100%;
-      background: #090d16;
+    .main-input {
+      flex: 2;
+      min-width: 220px;
+      background: #080b12;
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 13px 14px;
       color: var(--text);
+      padding: 12px 14px;
+      border-radius: 11px;
       font-size: 14px;
-      line-height: 1.5;
       outline: none;
-      resize: vertical;
-      min-height: 82px;
-      margin-bottom: 11px;
     }
-    .memo-textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-    }
-    .notepad-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .manual-cat-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .cat-opt {
-      background: #0b101b;
+    .main-input:focus { border-color: var(--accent); }
+    .memo-input-top {
+      flex: 1.1;
+      min-width: 160px;
+      background: #080b12;
       border: 1px solid var(--border);
-      color: var(--sub);
-      padding: 7px 11px;
-      border-radius: 9px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
+      color: #fde047;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      outline: none;
     }
-    .cat-opt.active {
-      background: #233150;
-      color: #fff;
-      border-color: #818cf8;
-    }
-    .btn-submit {
+    .btn-add {
       background: linear-gradient(135deg, #4f46e5, #7c3aed);
       color: #fff;
       border: none;
+      padding: 12px 20px;
       border-radius: 11px;
-      padding: 11px 22px;
       font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+      white-space: nowrap;
     }
-    .btn-submit:disabled { opacity: 0.6; cursor: wait; }
 
-    /* 5 Category Tabs */
-    .tabs-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 760px) {
-      .tabs-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .tab-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 13px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-card.active {
-      border-width: 2px;
-      border-color: var(--accent);
-      background: rgba(99, 102, 241, 0.12);
-    }
-    .tab-top {
+    /* Filter Tabs */
+    .mode-tabs {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 3px;
-    }
-    .tab-label { font-size: 12.5px; font-weight: 800; }
-    .tab-num { font-size: 20px; font-weight: 900; }
-    .tab-caption { font-size: 11px; color: var(--sub); }
-
-    /* Search Bar */
-    .search-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      align-items: center;
-    }
-    .search-input {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 11px;
-      font-size: 13px;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); }
-
-    /* Notes & Links Grid */
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 13px;
-    }
-    @media (max-width: 480px) {
-      .notes-grid { grid-template-columns: 1fr; }
-    }
-    .note-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
       gap: 10px;
-      position: relative;
-      transition: opacity 0.2s;
-    }
-    .note-card.is-done {
-      opacity: 0.58;
-      background: #0d121e;
-    }
-    .note-card.cat-card_news { border-top: 3px solid var(--cardnews); }
-    .note-card.cat-shorts { border-top: 3px solid var(--shorts); }
-    .note-card.cat-todo { border-top: 3px solid var(--todo); }
-    .note-card.cat-etc { border-top: 3px solid var(--etc); }
-
-    .note-header {
-      display: flex;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+    }
+    .tab-group {
+      display: flex;
+      gap: 7px;
       flex-wrap: wrap;
     }
-    .badge {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-    .badge.card_news { background: var(--cardnews-bg); color: var(--cardnews); border: 1px solid rgba(56,189,248,0.35); }
-    .badge.shorts { background: var(--shorts-bg); color: #fb7185; border: 1px solid rgba(244,63,94,0.35); }
-    .badge.todo { background: var(--todo-bg); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
-    .badge.etc { background: var(--etc-bg); color: #c084fc; border: 1px solid rgba(168,85,247,0.35); }
-
-    .done-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #172238;
-      border: 1px solid #2e4066;
-      color: #cbd5e1;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 11.5px;
+    .tab-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--sub);
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
-    }
-    .done-btn.checked {
-      background: rgba(34, 197, 94, 0.2);
-      border-color: #22c55e;
-      color: #4ade80;
-    }
-
-    .thumb-row {
-      display: flex;
-      gap: 10px;
+      display: inline-flex;
       align-items: center;
-      background: #0a0f1a;
-      border: 1px solid #1e293b;
-      padding: 8px 10px;
-      border-radius: 11px;
-      text-decoration: none;
-      color: var(--text);
+      gap: 6px;
     }
-    .thumb-row:hover { border-color: var(--cardnews); }
-    .thumb-img {
-      width: 64px;
-      height: 48px;
-      border-radius: 7px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: #161f33;
+    .tab-pill .cnt {
+      background: rgba(255,255,255,0.08);
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 11.5px;
     }
-    .link-info {
-      overflow: hidden;
-      flex: 1;
-    }
-    .link-plat {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--cardnews);
-      margin-bottom: 2px;
-    }
-    .link-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #e2e8f0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .link-url {
-      font-size: 10.5px;
-      color: var(--sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .tab-pill.active { background: #1e293b; color: #fff; border-color: #fff; }
+    .tab-pill.active-card_news { background: rgba(14,165,233,0.18); color: #38bdf8; border-color: #38bdf8; }
+    .tab-pill.active-shorts { background: rgba(244,63,94,0.18); color: #fb7185; border-color: #fb7185; }
+    .tab-pill.active-todo { background: rgba(34,197,94,0.18); color: #4ade80; border-color: #4ade80; }
+    .tab-pill.active-etc { background: rgba(168,85,247,0.18); color: #c084fc; border-color: #c084fc; }
 
-    .note-editable {
-      background: #0a0f19;
-      border: 1px solid #1e293b;
+    .search-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
       border-radius: 11px;
-      padding: 10px 12px;
-      color: #f8fafc;
-      font-size: 13.5px;
-      line-height: 1.52;
-      width: 100%;
-      min-height: 66px;
-      resize: vertical;
+      font-size: 13px;
+      width: 210px;
       outline: none;
     }
-    .note-editable.strike {
+
+    /* ==========================================
+       1. 날짜별 할 일 (To-Do) 깔끔한 체크리스트
+       ========================================== */
+    .todo-section {
+      margin-bottom: 26px;
+    }
+    .date-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+    }
+    .date-header {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #4ade80;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .todo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 6px;
+      border-radius: 9px;
+    }
+    .todo-row:hover { background: rgba(255,255,255,0.03); }
+    .todo-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      cursor: pointer;
+    }
+    .todo-check {
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      border: 2px solid #4ade80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      flex-shrink: 0;
+      color: #080b12;
+      font-weight: 900;
+    }
+    .todo-row.done .todo-check { background: #4ade80; }
+    .todo-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.4;
+    }
+    .todo-row.done .todo-text {
       text-decoration: line-through;
       color: #64748b;
     }
-    .note-editable:focus { border-color: var(--accent); }
+    .todo-time { font-size: 11.5px; color: var(--sub); margin-right: 4px; }
+    .btn-del-tiny {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 7px;
+      border-radius: 6px;
+    }
+    .btn-del-tiny:hover { color: #f43f5e; }
 
-    .prob-bar {
-      display: flex;
-      height: 5px;
-      border-radius: 99px;
+    /* ==========================================
+       2. 대형 썸네일 중심 레퍼런스 카드 그리드
+       ========================================== */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 480px) {
+      .visual-grid { grid-template-columns: 1fr; }
+    }
+    .poster-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       overflow: hidden;
-      background: #070a10;
-    }
-    .prob-row {
       display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--sub);
+      flex-direction: column;
+      position: relative;
     }
-
-    .note-footer {
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px solid rgba(35, 48, 74, 0.7);
+    .poster-thumb {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      background: #05070b;
+      display: block;
+      overflow: hidden;
+    }
+    .poster-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .no-thumb-box {
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      flex-wrap: wrap;
+      justify-content: center;
+      padding: 22px;
+      text-align: center;
+      background: linear-gradient(135deg, #131c31, #0d1322);
+      color: #cbd5e1;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.45;
     }
-    .sw-group {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-    .sw-btn {
-      background: #0b101b;
-      border: 1px solid var(--border);
-      color: var(--sub);
-      padding: 5px 7px;
-      border-radius: 7px;
-      font-size: 10.5px;
-      font-weight: 700;
+    .purpose-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 900;
       cursor: pointer;
+      border: none;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.55);
     }
-    .sw-btn.active {
-      background: #233150;
-      color: #fff;
-      border-color: #94a3b8;
+    .purpose-badge.card_news { background: #0284c7; color: #fff; }
+    .purpose-badge.shorts { background: #e11d48; color: #fff; }
+    .purpose-badge.etc { background: #7e22ce; color: #fff; }
+    .purpose-badge.todo { background: #16a34a; color: #fff; }
+
+    .card-del-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #cbd5e1;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    .card-del-btn:hover { background: #e11d48; color: #fff; }
+
+    .platform-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .poster-info {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .poster-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.4;
+      text-decoration: none;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .intent-memo {
+      width: 100%;
+      background: #0b101b;
+      border: 1px solid #1e293b;
+      border-radius: 9px;
+      padding: 8px 11px;
+      color: #fde047;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+    .intent-memo::placeholder { color: #64748b; font-weight: 500; }
 
     /* Settings Modal */
     .modal-bg {
@@ -429,7 +390,6 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
       z-index: 999;
       align-items: center;
       justify-content: center;
@@ -438,12 +398,11 @@
     .modal-card {
       background: var(--surface);
       border: 1px solid #334155;
-      border-radius: 22px;
-      max-width: 480px;
+      border-radius: 20px;
+      max-width: 460px;
       width: 100%;
-      padding: 22px;
+      padding: 20px;
     }
-    .modal-card h3 { font-size: 17px; margin-bottom: 12px; }
     .field-label { font-size: 12px; color: var(--sub); margin-bottom: 5px; display: block; font-weight: 700; }
     .field-input {
       width: 100%;
@@ -462,108 +421,76 @@
     <header class="topbar">
       <div class="brand">
         <img src="./icon-192.png" alt="동고비" />
-        <div>
-          <div class="brand-title">
-            <span>동고비</span>
-            <span class="pill" id="cloudStatusPill">🐙 GitHub 클라우드 0MB</span>
-          </div>
-          <div class="brand-sub">할 일(To-Do) · 메모장 · 인스타/유튜브 링크를 <b>Jev가 자동 분류</b>해 GitHub에 저장합니다</div>
-        </div>
+        <span class="brand-title">동고비</span>
+        <span class="sync-dot" id="cloudStatusPill">🐙 실시간 연동</span>
       </div>
       <div class="top-btns">
-        <button id="pwaInstallBtn" class="btn btn-install" onclick="installPWA()">📲 홈 화면에 설치</button>
         <button class="btn" onclick="pullCloudDB(true)">🔄 새로고침</button>
-        <button class="btn" onclick="openConfigModal()">⚙️ 연동 설정</button>
+        <button class="btn" onclick="openConfigModal()">⚙️ 설정</button>
       </div>
     </header>
 
-    <!-- Notepad + Todo + Link Quick Capture -->
-    <section class="notepad-box">
-      <div class="notepad-head">
-        <span class="notepad-title">✍️ 할 일(To-Do) · 아이디어 메모 · 인스타/유튜브 링크 입력</span>
-        <span class="notepad-sub">아무거나 적으면 Jev가 [✅ 할 일 / 📰 카드뉴스 / 🎬 쇼츠 / 📝 메모]로 알아서 분류합니다!</span>
-      </div>
-      <textarea
+    <!-- Clean Quick Input Bar -->
+    <div class="input-bar">
+      <input
         id="noteInput"
-        class="memo-textarea"
-        placeholder="예: '오늘 오후 4시 세무사 전화하기(할 일)', '자영업자 마케팅 실수 5가지(카드뉴스)', 또는 인스타·유튜브 공유 링크..."
-      ></textarea>
-      <div class="notepad-actions">
-        <div class="manual-cat-group">
-          <button class="cat-opt active" id="opt_auto" onclick="setManualOpt('auto')">⚡ Jev 자동분류</button>
-          <button class="cat-opt" id="opt_todo" onclick="setManualOpt('todo')">✅ 할 일</button>
-          <button class="cat-opt" id="opt_card_news" onclick="setManualOpt('card_news')">📰 카드뉴스</button>
-          <button class="cat-opt" id="opt_shorts" onclick="setManualOpt('shorts')">🎬 쇼츠</button>
-          <button class="cat-opt" id="opt_etc" onclick="setManualOpt('etc')">📝 메모</button>
-        </div>
-        <button id="saveBtn" class="btn-submit" onclick="saveNoteOrLink()">⚡ GitHub에 저장</button>
-      </div>
-    </section>
-
-    <!-- 5 Category Summary Tabs -->
-    <section class="tabs-grid">
-      <div class="tab-card active" id="tab_all" onclick="setFilter('all')">
-        <div class="tab-top">
-          <span class="tab-label">🗂️ 전체</span>
-          <span class="tab-num" id="cnt_all">0</span>
-        </div>
-        <div class="tab-caption">모든 항목</div>
-      </div>
-      <div class="tab-card" id="tab_todo" onclick="setFilter('todo')">
-        <div class="tab-top">
-          <span class="tab-label" style="color:var(--todo)">✅ 할 일 (To-Do)</span>
-          <span class="tab-num" id="cnt_todo" style="color:var(--todo)">0</span>
-        </div>
-        <div class="tab-caption">체크리스트 · 일정</div>
-      </div>
-      <div class="tab-card" id="tab_card_news" onclick="setFilter('card_news')">
-        <div class="tab-top">
-          <span class="tab-label" style="color:var(--cardnews)">📰 카드뉴스용</span>
-          <span class="tab-num" id="cnt_card_news" style="color:var(--cardnews)">0</span>
-        </div>
-        <div class="tab-caption">슬라이드 · 인사이트</div>
-      </div>
-      <div class="tab-card" id="tab_shorts" onclick="setFilter('shorts')">
-        <div class="tab-top">
-          <span class="tab-label" style="color:#fb7185">🎬 쇼츠 / 릴스</span>
-          <span class="tab-num" id="cnt_shorts" style="color:#fb7185">0</span>
-        </div>
-        <div class="tab-caption">영상 클립 · 숏폼</div>
-      </div>
-      <div class="tab-card" id="tab_etc" onclick="setFilter('etc')">
-        <div class="tab-top">
-          <span class="tab-label" style="color:#c084fc">📝 일반 메모</span>
-          <span class="tab-num" id="cnt_etc" style="color:#c084fc">0</span>
-        </div>
-        <div class="tab-caption">아이디어 · 기타</div>
-      </div>
-    </section>
-
-    <!-- Search -->
-    <div class="search-bar">
-      <input id="searchInput" type="text" class="search-input" placeholder="🔍 할 일, 메모 내용, 링크 제목 실시간 검색..." oninput="renderNotes()" />
+        type="text"
+        class="main-input"
+        placeholder="인스타·유튜브 링크 또는 오늘 할 일(To-Do) 입력..."
+        onkeydown="if(event.key==='Enter') saveNoteOrLink()"
+      />
+      <input
+        id="memoInputTop"
+        type="text"
+        class="memo-input-top"
+        placeholder="뭘 만들지 한 줄 메모 (선택)"
+        onkeydown="if(event.key==='Enter') saveNoteOrLink()"
+      />
+      <button id="saveBtn" class="btn-add" onclick="saveNoteOrLink()">+ 저장</button>
     </div>
 
-    <!-- Notes Grid -->
-    <main id="notesContainer" class="notes-grid"></main>
+    <!-- Category Filter Pills -->
+    <div class="mode-tabs">
+      <div class="tab-group">
+        <button class="tab-pill active" id="tab_all" onclick="setFilter('all')">
+          🗂️ 전체 <span class="cnt" id="cnt_all">0</span>
+        </button>
+        <button class="tab-pill" id="tab_card_news" onclick="setFilter('card_news')">
+          📰 카드뉴스 <span class="cnt" id="cnt_card_news">0</span>
+        </button>
+        <button class="tab-pill" id="tab_shorts" onclick="setFilter('shorts')">
+          🎬 쇼츠 <span class="cnt" id="cnt_shorts">0</span>
+        </button>
+        <button class="tab-pill" id="tab_todo" onclick="setFilter('todo')">
+          ✅ 날짜별 할 일 <span class="cnt" id="cnt_todo">0</span>
+        </button>
+        <button class="tab-pill" id="tab_etc" onclick="setFilter('etc')">
+          📌 기타 <span class="cnt" id="cnt_etc">0</span>
+        </button>
+      </div>
+      <input id="searchInput" type="text" class="search-mini" placeholder="🔍 검색..." oninput="renderAll()" />
+    </div>
+
+    <!-- 1. 날짜별 할 일 체크리스트 -->
+    <section id="todoSection" class="todo-section" style="display:none;"></section>
+
+    <!-- 2. 대형 썸네일 레퍼런스 카드 그리드 -->
+    <main id="notesContainer" class="visual-grid"></main>
   </div>
 
   <!-- GitHub & Jev Config Modal -->
   <div id="configModal" class="modal-bg" onclick="if(event.target===this) closeConfigModal()">
     <div class="modal-card">
-      <h3>⚙️ GitHub 클라우드 DB & Jev API 연결</h3>
+      <h3 style="margin-bottom:12px;">⚙️ GitHub & Jev 연결</h3>
       <label class="field-label">GitHub Gist ID</label>
-      <input id="cfgGistId" type="text" class="field-input" placeholder="bd2c27044f22d3fb1e1d9102f1e1c7f6" />
-
+      <input id="cfgGistId" type="text" class="field-input" />
       <label class="field-label">GitHub Access Token</label>
-      <input id="cfgGhToken" type="password" class="field-input" placeholder="GitHub Token" />
-
+      <input id="cfgGhToken" type="password" class="field-input" />
       <label class="field-label">TypeSafe AI Jev API Key</label>
-      <input id="cfgJevKey" type="password" class="field-input" placeholder="apikey_..." />
-
+      <input id="cfgJevKey" type="password" class="field-input" />
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button class="btn" onclick="closeConfigModal()">닫기</button>
-        <button class="btn-submit" style="padding:9px 18px;" onclick="saveConfig()">저장 및 연결</button>
+        <button class="btn-add" style="padding:9px 18px;" onclick="saveConfig()">저장</button>
       </div>
     </div>
   </div>
@@ -571,32 +498,16 @@
   <script>
     let cloudItems = [];
     let currentFilter = 'all';
-    let manualOpt = 'auto';
-    let deferredPrompt = null;
 
     const CAT_LABELS = {
       todo: '할 일',
       card_news: '카드뉴스',
       shorts: '쇼츠/릴스',
-      etc: '메모/기타'
+      etc: '기타'
     };
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById('pwaInstallBtn').style.display = 'inline-flex';
-    });
-
-    async function installPWA() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      document.getElementById('pwaInstallBtn').style.display = 'none';
     }
 
     function getCreds() {
@@ -625,8 +536,8 @@
       } else {
         await pullCloudDB(false);
         setInterval(() => {
-          const activeTag = document.activeElement ? document.activeElement.tagName : '';
-          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          const tag = document.activeElement ? document.activeElement.tagName : '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA') return;
           pullCloudDB(false);
         }, 5000);
       }
@@ -645,28 +556,18 @@
       }
     });
 
-    function setManualOpt(opt) {
-      manualOpt = opt;
-      ['auto', 'todo', 'card_news', 'shorts', 'etc'].forEach(k => {
-        document.getElementById('opt_' + k).classList.toggle('active', k === opt);
-      });
-    }
-
     function setFilter(cat) {
       currentFilter = cat;
-      ['all', 'todo', 'card_news', 'shorts', 'etc'].forEach(k => {
-        document.getElementById('tab_' + k).classList.toggle('active', k === cat);
+      ['all', 'card_news', 'shorts', 'todo', 'etc'].forEach(k => {
+        const el = document.getElementById('tab_' + k);
+        el.className = 'tab-pill' + (k === cat ? (k === 'all' ? ' active' : ' active-' + k) : '');
       });
-      renderNotes();
+      renderAll();
     }
 
     async function pullCloudDB(showAlert) {
       const { gistId, ghToken } = getCreds();
       if (!gistId || !ghToken) return;
-
-      const pill = document.getElementById('cloudStatusPill');
-      pill.textContent = '⏳ GitHub 동기화 중...';
-
       try {
         const res = await fetch(`https://api.github.com/gists/${gistId}`, {
           headers: {
@@ -675,19 +576,16 @@
           },
           cache: 'no-store'
         });
-        if (!res.ok) throw new Error('GitHub 인증 확인 필요');
+        if (!res.ok) return;
         const data = await res.json();
         const fileObj = data.files['donggobi_db.json'];
         if (fileObj && fileObj.content) {
           const parsed = JSON.parse(fileObj.content);
           cloudItems = Array.isArray(parsed.items) ? parsed.items : [];
         }
-        pill.textContent = `🐙 GitHub 연동됨 (${cloudItems.length}개)`;
-        renderNotes();
-        if (showAlert) alert(`GitHub 클라우드에서 ${cloudItems.length}개 항목을 불러왔습니다!`);
-      } catch (e) {
-        pill.textContent = '⚠️ 연동 설정 확인 필요';
-      }
+        document.getElementById('cloudStatusPill').textContent = `🐙 ${cloudItems.length}개 연동됨`;
+        renderAll();
+      } catch (e) {}
     }
 
     async function pushCloudDB() {
@@ -696,8 +594,6 @@
         openConfigModal();
         return false;
       }
-      const pill = document.getElementById('cloudStatusPill');
-      pill.textContent = '⏳ GitHub 저장 중...';
       try {
         const res = await fetch(`https://api.github.com/gists/${gistId}`, {
           method: 'PATCH',
@@ -717,17 +613,14 @@
             }
           })
         });
-        if (res.ok) {
-          pill.textContent = `🐙 GitHub 저장 완료 (${cloudItems.length}개)`;
-          return true;
-        }
-      } catch (e) {}
-      pill.textContent = '⚠️ GitHub 저장 실패';
-      return false;
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
     }
 
     function detectPlatform(url) {
-      if (!url) return '📝 메모 / 할 일';
+      if (!url) return '할 일 / 메모';
       const u = url.toLowerCase();
       if (u.includes('youtube.com/shorts/')) return 'YouTube Shorts';
       if (u.includes('youtube.com/') || u.includes('youtu.be/')) return 'YouTube';
@@ -738,28 +631,53 @@
       return '웹 링크';
     }
 
-    async function classifyWithJev(url, memoText, platformLabel) {
-      const { jevKey } = getCreds();
-      const t0 = performance.now();
+    async function fetchThumbnailAndMeta(url, platformLabel) {
       let title = '';
       let author = '';
       let thumb = '';
+      if (!url) return { title, author, thumb };
 
-      if (url && (url.includes('youtube.com') || url.includes('youtu.be'))) {
+      // 1. Try Microlink API (works for Instagram Reels/Posts, YouTube, TikTok, News!)
+      try {
+        const cleanUrl = url.includes('instagram.com/') ? url.split('?')[0] : url;
+        const r = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(cleanUrl));
+        if (r.ok) {
+          const json = await r.json();
+          const d = json.data || {};
+          if (d.image && d.image.url) thumb = d.image.url;
+          const desc = (d.description || '').trim();
+          const t = (d.title || '').trim();
+          if (url.includes('instagram.com') && desc) {
+            const m = desc.match(/:\s*["“”](.+?)["“”]?$/s);
+            const cap = m ? m[1].trim() : desc;
+            title = cap.split('\n')[0].slice(0, 90);
+          } else if (t) {
+            title = t.slice(0, 100);
+          }
+          if (d.author) author = d.author;
+        }
+      } catch (e) {}
+
+      // 2. Fallback to noembed for YouTube
+      if ((!title || !thumb) && (url.includes('youtube.com') || url.includes('youtu.be'))) {
         try {
-          const r = await fetch('https://noembed.com/embed?url=' + encodeURIComponent(url));
-          if (r.ok) {
-            const d = await r.json();
-            title = d.title || '';
-            author = d.author_name || '';
-            thumb = d.thumbnail_url || '';
+          const r2 = await fetch('https://noembed.com/embed?url=' + encodeURIComponent(url));
+          if (r2.ok) {
+            const d2 = await r2.json();
+            if (!title && d2.title) title = d2.title;
+            if (!author && d2.author_name) author = d2.author_name;
+            if (!thumb && d2.thumbnail_url) thumb = d2.thumbnail_url;
           }
         } catch (e) {}
       }
 
-      if (!title) {
-        title = memoText ? memoText.split('\n')[0].slice(0, 75) : `${platformLabel} (${url.slice(0, 45)})`;
-      }
+      return { title, author, thumb };
+    }
+
+    async function classifyWithJev(url, memoText, platformLabel) {
+      const { jevKey } = getCreds();
+      const meta = await fetchThumbnailAndMeta(url, platformLabel);
+      const title = meta.title || (memoText ? memoText.split('\n')[0].slice(0, 80) : `${platformLabel}`);
 
       if (jevKey) {
         try {
@@ -772,238 +690,291 @@
             body: JSON.stringify({
               model: 'jev-latest',
               state: {
-                url: url || '(링크 없는 텍스트 입력)',
+                url: url || '(링크 없는 텍스트)',
                 platform: platformLabel,
                 title: title,
-                author: author,
-                user_memo: memoText || '(별도 메모 없음)'
+                user_memo: memoText || '(메모 없음)'
               },
               questions: {
                 category: {
                   type: 'choice',
-                  instructions: '사용자가 입력한 텍스트나 공유한 링크입니다. 다음 4가지 중 어디에 해당하는지 정확히 분류하세요.',
+                  instructions: '사용자가 입력한 텍스트나 공유한 링크입니다. 다음 4가지 중 어디에 쓰려는 것인지 분류하세요.',
                   criteria: {
-                    todo: '할 일(To-Do), 일정, 약속, 처리해야 할 업무, 전화/결제/구매/업로드 등 행동이나 마감기한이 있는 체크리스트 항목 (예: ~하기, 내일 ~할 것, 오늘 해야 할 일)',
-                    card_news: '인스타그램 카드뉴스(슬라이드/캐러셀)로 제작할 소재나 기획안 (마케팅·비즈니스 분석, 실화 사연·시트콤 썰, 정보·꿀팁 요약)',
-                    shorts: '유튜브 쇼츠나 인스타 릴스 등 숏폼 영상으로 제작할 소재나 영상 레퍼런스 (영화·드라마 명장면, 숏폼 클립, 바이럴 훅)',
-                    etc: '위 3가지가 아닌 일반 메모, 단순 참고용 북마크, 맛집/쇼핑 저장 등 기타 항목'
+                    todo: '할 일(To-Do), 일정, 약속, 처리해야 할 업무, 체크리스트 (예: ~하기, 오늘/내일 해야 할 일)',
+                    card_news: '인스타그램 카드뉴스(슬라이드)로 만들 소재 (마케팅·비즈니스 분석, 실화 사연·시트콤 썰, 정보·꿀팁 요약)',
+                    shorts: '유튜브 쇼츠나 인스타 릴스 등 숏폼 영상으로 만들 소재 (영화·드라마 명장면, 숏폼 영상 클립)',
+                    etc: '위 3가지가 아닌 기타 단순 북마크'
                   }
                 }
               }
             })
           });
-          const elapsed = Math.round(performance.now() - t0);
           if (res.ok) {
             const data = await res.json();
-            const ans = data.answers.category;
-            const cat = ans.choice;
-            const probs = ans.probabilities || { todo: 0.25, card_news: 0.25, shorts: 0.25, etc: 0.25 };
+            const cat = data.answers.category.choice;
             return {
               category: cat,
-              category_label: CAT_LABELS[cat] || '메모/기타',
-              prob_todo: probs.todo || 0,
-              prob_card_news: probs.card_news || 0,
-              prob_shorts: probs.shorts || 0,
-              prob_etc: probs.etc || 0,
+              category_label: CAT_LABELS[cat] || '기타',
               title,
-              author,
-              thumbnail_url: thumb,
-              jev_latency_ms: elapsed
+              author: meta.author,
+              thumbnail_url: meta.thumb
             };
           }
         } catch (e) {}
       }
 
       const isShorts = platformLabel.includes('Shorts') || platformLabel.includes('Reel');
-      const isTodo = !url && /(하기|할것|할 것|할일|할 일|내일|오늘|예약|전화|보내기|제출|마감|체크)/.test(memoText);
-      const cat = isTodo ? 'todo' : (isShorts ? 'shorts' : (url ? 'card_news' : 'etc'));
+      const isTodo = !url;
+      const cat = isTodo ? 'todo' : (isShorts ? 'shorts' : 'card_news');
       return {
         category: cat,
         category_label: CAT_LABELS[cat],
-        prob_todo: cat === 'todo' ? 0.85 : 0.05,
-        prob_card_news: cat === 'card_news' ? 0.85 : 0.05,
-        prob_shorts: cat === 'shorts' ? 0.85 : 0.05,
-        prob_etc: cat === 'etc' ? 0.85 : 0.05,
         title,
-        author,
-        thumbnail_url: thumb,
-        jev_latency_ms: 10
+        author: meta.author,
+        thumbnail_url: meta.thumb
       };
     }
 
     async function saveNoteOrLink() {
       const raw = document.getElementById('noteInput').value.trim();
+      const topMemo = document.getElementById('memoInputTop').value.trim();
       if (!raw) return;
 
       const btn = document.getElementById('saveBtn');
       btn.disabled = true;
-      btn.textContent = '⏳ Jev 분류 & 저장 중...';
+      btn.textContent = '분류 중...';
 
       await pullCloudDB(false);
 
       const urlMatch = raw.match(/https?:\/\/[^\s"'<>]+/);
       const url = urlMatch ? urlMatch[0] : '';
-      const memoText = url ? raw.replace(url, '').trim() : raw;
+      const extraText = url ? raw.replace(url, '').trim() : raw;
+      const memoText = [extraText, topMemo].filter(Boolean).join(' ').trim();
       const platformLabel = detectPlatform(url);
 
       const jev = await classifyWithJev(url, memoText, platformLabel);
-      const finalCat = manualOpt !== 'auto' ? manualOpt : jev.category;
+      const finalCat = currentFilter !== 'all' ? currentFilter : jev.category;
 
       const newItem = {
         id: Date.now(),
         url: url,
         platform_label: platformLabel,
-        title: jev.title,
-        author: jev.author,
-        thumbnail_url: jev.thumbnail_url,
-        user_memo: memoText,
+        title: jev.title || memoText || url,
+        author: jev.author || '',
+        thumbnail_url: jev.thumbnail_url || '',
+        user_memo: url ? memoText : (memoText || raw),
         category: finalCat,
-        category_label: CAT_LABELS[finalCat] || jev.category_label,
-        prob_todo: jev.prob_todo || 0,
-        prob_card_news: jev.prob_card_news || 0,
-        prob_shorts: jev.prob_shorts || 0,
-        prob_etc: jev.prob_etc || 0,
-        jev_latency_ms: jev.jev_latency_ms,
+        category_label: CAT_LABELS[finalCat] || '기타',
         status: 'todo',
         created_at: new Date().toISOString().slice(0, 16).replace('T', ' ')
       };
 
       cloudItems.unshift(newItem);
-      renderNotes();
+      renderAll();
       await pushCloudDB();
 
       document.getElementById('noteInput').value = '';
+      document.getElementById('memoInputTop').value = '';
       btn.disabled = false;
-      btn.textContent = '✅ GitHub 저장 완료!';
-      setTimeout(() => { btn.textContent = '⚡ GitHub에 저장'; }, 1800);
+      btn.textContent = '+ 저장';
     }
 
-    async function toggleDone(id) {
-      const item = cloudItems.find(x => String(x.id) === String(id));
-      if (!item) return;
-      item.status = item.status === 'done' ? 'todo' : 'done';
-      renderNotes();
-      await pushCloudDB();
+    function formatKoreanDateHeader(dateStr) {
+      if (!dateStr) return '날짜 미상';
+      const today = new Date().toISOString().slice(0, 10);
+      const d = new Date(dateStr + 'T00:00:00');
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const dayName = isNaN(d.getTime()) ? '' : ` (${days[d.getDay()]})`;
+      if (dateStr === today) return `📅 ${dateStr}${dayName} — 오늘 할 일`;
+      return `📅 ${dateStr}${dayName}`;
     }
 
-    async function updateNoteText(id, val) {
-      const item = cloudItems.find(x => String(x.id) === String(id));
-      if (!item) return;
-      item.user_memo = val;
-      if (!item.url) item.title = val.split('\n')[0].slice(0, 75);
-      await pushCloudDB();
+    function resolveThumbUrl(item) {
+      const u = item.thumbnail_url || '';
+      if (!u) return '';
+      if (u.includes('cdninstagram.com')) {
+        return 'https://wsrv.nl/?url=' + encodeURIComponent(u);
+      }
+      return u;
     }
 
-    async function changeItemCat(id, newCat) {
-      const item = cloudItems.find(x => String(x.id) === String(id));
-      if (!item) return;
-      item.category = newCat;
-      item.category_label = CAT_LABELS[newCat];
-      renderNotes();
-      await pushCloudDB();
-    }
-
-    async function deleteNote(id) {
-      if (!confirm('이 항목을 삭제할까요?')) return;
-      cloudItems = cloudItems.filter(x => String(x.id) !== String(id));
-      renderNotes();
-      await pushCloudDB();
-    }
-
-    function renderNotes() {
-      const counts = { all: cloudItems.length, todo: 0, card_news: 0, shorts: 0, etc: 0 };
+    function renderAll() {
+      const counts = { all: cloudItems.length, card_news: 0, shorts: 0, todo: 0, etc: 0 };
       cloudItems.forEach(it => {
         const c = it.category || 'etc';
         if (counts[c] !== undefined) counts[c]++;
         else counts.etc++;
       });
       document.getElementById('cnt_all').textContent = counts.all;
-      document.getElementById('cnt_todo').textContent = counts.todo;
       document.getElementById('cnt_card_news').textContent = counts.card_news;
       document.getElementById('cnt_shorts').textContent = counts.shorts;
+      document.getElementById('cnt_todo').textContent = counts.todo;
       document.getElementById('cnt_etc').textContent = counts.etc;
 
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const filtered = cloudItems.filter(it => {
-        if (currentFilter !== 'all' && it.category !== currentFilter) return false;
-        if (q) {
-          const hay = `${it.title || ''} ${it.user_memo || ''} ${it.url || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
+      const searched = cloudItems.filter(it => {
+        if (!q) return true;
+        return `${it.title || ''} ${it.user_memo || ''} ${it.url || ''}`.toLowerCase().includes(q);
       });
 
-      const box = document.getElementById('notesContainer');
-      if (!filtered.length) {
-        box.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--sub); background:var(--surface); border:1px dashed var(--border); border-radius:18px;">해당 카테고리에 항목이 없습니다.<br/>위 입력창에 <b>할 일(To-Do)</b>이나 <b>메모</b>, <b>인스타·유튜브 링크</b>를 입력해 보세요!</div>`;
+      const todos = searched.filter(it => it.category === 'todo');
+      const links = searched.filter(it => it.category !== 'todo');
+
+      if (currentFilter === 'todo') {
+        renderTodoByDate(todos, true);
+        document.getElementById('notesContainer').innerHTML = '';
+      } else if (currentFilter === 'all') {
+        renderTodoByDate(todos, false);
+        renderPosterCards(links);
+      } else {
+        document.getElementById('todoSection').style.display = 'none';
+        renderPosterCards(links.filter(it => it.category === currentFilter));
+      }
+    }
+
+    function renderTodoByDate(todos, showEmpty) {
+      const sec = document.getElementById('todoSection');
+      if (!todos.length) {
+        if (showEmpty) {
+          sec.style.display = 'block';
+          sec.innerHTML = `<div class="date-group" style="text-align:center; color:var(--sub); padding:40px;">등록된 할 일이 없습니다. 위 입력창에 오늘 할 일을 입력해 보세요!</div>`;
+        } else {
+          sec.style.display = 'none';
+        }
         return;
       }
 
-      const icons = {
-        todo: '✅ 할 일',
-        card_news: '📰 카드뉴스',
-        shorts: '🎬 쇼츠/릴스',
-        etc: '📝 메모/기타'
+      sec.style.display = 'block';
+      const grouped = {};
+      todos.forEach(t => {
+        const dKey = (t.created_at || '').slice(0, 10) || '기타';
+        if (!grouped[dKey]) grouped[dKey] = [];
+        grouped[dKey].push(t);
+      });
+
+      const sortedDates = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+      sec.innerHTML = sortedDates.map(dKey => {
+        const list = grouped[dKey];
+        const doneCnt = list.filter(x => x.status === 'done').length;
+        return `
+          <div class="date-group">
+            <div class="date-header">
+              <span>${formatKoreanDateHeader(dKey)}</span>
+              <span style="font-size:12px; color:var(--sub); font-weight:700;">완료 ${doneCnt} / ${list.length}</span>
+            </div>
+            ${list.map(t => {
+              const isDone = t.status === 'done';
+              const text = t.user_memo || t.title || t.url;
+              const timePart = (t.created_at || '').slice(11, 16);
+              return `
+                <div class="todo-row ${isDone ? 'done' : ''}">
+                  <div class="todo-left" onclick="toggleDone('${t.id}')">
+                    <div class="todo-check">${isDone ? '✓' : ''}</div>
+                    <div class="todo-text">${escapeHtml(text)}</div>
+                  </div>
+                  <div>
+                    <span class="todo-time">${escapeHtml(timePart)}</span>
+                    <button class="btn-del-tiny" onclick="deleteNote('${t.id}')">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPosterCards(items) {
+      const box = document.getElementById('notesContainer');
+      if (!items.length) {
+        box.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:55px 20px; color:var(--sub); background:var(--surface); border-radius:18px; border:1px dashed var(--border);">저장된 링크가 없습니다.</div>`;
+        return;
+      }
+
+      const badgeText = {
+        card_news: '📰 카드뉴스 제작용',
+        shorts: '🎬 쇼츠 제작용',
+        etc: '📌 기타 보관',
+        todo: '✅ 할 일'
+      };
+      const nextCatMap = {
+        card_news: 'shorts',
+        shorts: 'etc',
+        etc: 'card_news'
       };
 
-      box.innerHTML = filtered.map(it => {
-        const pTodo = Math.round((it.prob_todo || 0) * 100);
-        const pCard = Math.round((it.prob_card_news || 0) * 100);
-        const pShorts = Math.round((it.prob_shorts || 0) * 100);
-        const pEtc = Math.round((it.prob_etc || 0) * 100);
-        const mapP = { todo: pTodo, card_news: pCard, shorts: pShorts, etc: pEtc };
-        const mainP = mapP[it.category] || Math.max(pTodo, pCard, pShorts, pEtc) || 90;
-        const isDone = it.status === 'done';
+      box.innerHTML = items.map(it => {
+        const thumbSrc = resolveThumbUrl(it);
+        const nextCat = nextCatMap[it.category] || 'card_news';
 
         return `
-          <article class="note-card cat-${it.category} ${isDone ? 'is-done' : ''}">
-            <div class="note-header">
-              <span class="badge ${it.category}">${icons[it.category] || it.category_label} · ${mainP}%</span>
-              <button class="done-btn ${isDone ? 'checked' : ''}" onclick="toggleDone('${it.id}')">
-                ${isDone ? '☑️ 완료됨' : '⬜ 완료 체크'}
+          <article class="poster-card">
+            <div class="poster-thumb">
+              <button
+                class="purpose-badge ${it.category}"
+                onclick="cycleCat('${it.id}', '${nextCat}')"
+                title="클릭하면 [카드뉴스 ↔ 쇼츠 ↔ 기타] 전환"
+              >
+                ${badgeText[it.category] || '📌 기타'}
               </button>
-            </div>
 
-            ${it.url ? `
-              <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener" class="thumb-row">
-                ${it.thumbnail_url ? `<img src="${escapeHtml(it.thumbnail_url)}" class="thumb-img" alt="thumb" onerror="this.style.display='none'" />` : ''}
-                <div class="link-info">
-                  <div class="link-plat">🔗 ${escapeHtml(it.platform_label || '링크')}</div>
-                  <div class="link-title">${escapeHtml(it.title || it.url)}</div>
-                  <div class="link-url">${escapeHtml(it.url)}</div>
-                </div>
+              <button class="card-del-btn" onclick="deleteNote('${it.id}')">✕</button>
+
+              <a href="${escapeHtml(it.url || '#')}" target="_blank" rel="noopener" style="display:block; width:100%; height:100%; text-decoration:none;">
+                ${thumbSrc
+                  ? `<img src="${escapeHtml(thumbSrc)}" alt="썸네일" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'no-thumb-box\\'>${escapeHtml(it.title)}</div>'" />`
+                  : `<div class="no-thumb-box">${escapeHtml(it.title || it.url)}</div>`
+                }
               </a>
-            ` : ''}
 
-            <textarea
-              class="note-editable ${isDone ? 'strike' : ''}"
-              placeholder="✏️ 할 일이나 메모 내용을 자유롭게 수정하세요 (자동 저장)"
-              onchange="updateNoteText('${it.id}', this.value)"
-            >${escapeHtml(it.user_memo || (!it.url ? it.title : ''))}</textarea>
-
-            <div class="prob-bar">
-              <div style="width:${pTodo}%; background:var(--todo)"></div>
-              <div style="width:${pCard}%; background:var(--cardnews)"></div>
-              <div style="width:${pShorts}%; background:var(--shorts)"></div>
-              <div style="width:${pEtc}%; background:var(--etc)"></div>
-            </div>
-            <div class="prob-row">
-              <span>할일 ${pTodo}% · 카드 ${pCard}% · 쇼츠 ${pShorts}% · 메모 ${pEtc}%</span>
-              <span>${escapeHtml((it.created_at || '').slice(0, 16))}</span>
+              <span class="platform-tag">${escapeHtml(it.platform_label || '링크')}${it.author ? ' · ' + escapeHtml(it.author) : ''}</span>
             </div>
 
-            <div class="note-footer">
-              <div class="sw-group">
-                <button class="sw-btn ${it.category==='todo'?'active':''}" onclick="changeItemCat('${it.id}','todo')">✅ 할일</button>
-                <button class="sw-btn ${it.category==='card_news'?'active':''}" onclick="changeItemCat('${it.id}','card_news')">📰 카드</button>
-                <button class="sw-btn ${it.category==='shorts'?'active':''}" onclick="changeItemCat('${it.id}','shorts')">🎬 쇼츠</button>
-                <button class="sw-btn ${it.category==='etc'?'active':''}" onclick="changeItemCat('${it.id}','etc')">📝 메모</button>
-              </div>
-              <button class="sw-btn" onclick="deleteNote('${it.id}')">🗑️</button>
+            <div class="poster-info">
+              <a href="${escapeHtml(it.url || '#')}" target="_blank" rel="noopener" class="poster-title">
+                ${escapeHtml(it.title || it.url)}
+              </a>
+              <input
+                type="text"
+                class="intent-memo"
+                value="${escapeHtml(it.user_memo || '')}"
+                placeholder="✏️ 이걸로 뭘 만들지 한 줄 메모..."
+                onchange="updateMemo('${it.id}', this.value)"
+              />
             </div>
           </article>
         `;
       }).join('');
+    }
+
+    async function cycleCat(id, nextCat) {
+      const item = cloudItems.find(x => String(x.id) === String(id));
+      if (!item) return;
+      item.category = nextCat;
+      item.category_label = CAT_LABELS[nextCat];
+      renderAll();
+      await pushCloudDB();
+    }
+
+    async function toggleDone(id) {
+      const item = cloudItems.find(x => String(x.id) === String(id));
+      if (!item) return;
+      item.status = item.status === 'done' ? 'todo' : 'done';
+      renderAll();
+      await pushCloudDB();
+    }
+
+    async function updateMemo(id, val) {
+      const item = cloudItems.find(x => String(x.id) === String(id));
+      if (!item) return;
+      item.user_memo = val;
+      await pushCloudDB();
+    }
+
+    async function deleteNote(id) {
+      cloudItems = cloudItems.filter(x => String(x.id) !== String(id));
+      renderAll();
+      await pushCloudDB();
     }
 
     function openConfigModal() {
@@ -1025,7 +996,7 @@
     }
 
     function escapeHtml(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
   </script>
 </body>
